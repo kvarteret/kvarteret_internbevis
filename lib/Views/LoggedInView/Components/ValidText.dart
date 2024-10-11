@@ -8,7 +8,7 @@ class ValidText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       statusTekst,
-      style: TextStyle(fontSize: 16, color: Colors.white),
+      style: TextStyle(fontSize: 16, color: Colors.black),
     );
   }
 }

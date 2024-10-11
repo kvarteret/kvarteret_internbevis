@@ -1,17 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:intern_bevis_kvarteret/DateUtils.dart';
+import 'package:intern_bevis_kvarteret/Models/User.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/Components/OrgInfo.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/Components/SemesterBox.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/Components/ValidText.dart';
 
 class BottomContainer extends StatelessWidget {
-  final String gruppe;
-  final String verv;
-  final DateTime gyldigTil;
-  final bool isValid;
+  final User user;
 
-  const BottomContainer(this.gruppe, this.verv, this.gyldigTil, this.isValid,
-      {super.key});
+  const BottomContainer(this.user, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +21,14 @@ class BottomContainer extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          OrgInfo(gruppe, verv),
+          OrgInfo(user.highestTierGroup,
+              user.aktiveVerv.isNotEmpty ? user.aktiveVerv.first.navn : ''),
           SemesterBox(
-              "Status", isValid ? "Gyldig bevis" : "Ugyldig bevis", isValid),
-          ValidText("Gyldig til: ${FormatUtils.formatDate(gyldigTil)}"),
+              "Status",
+              user.aktiveVerv.isNotEmpty ? "Gyldig bevis" : "Ugyldig bevis",
+              user.aktiveVerv.isNotEmpty,
+              user.highestTier),
+          ValidText("Gyldig til: ${FormatUtils.formatDate(user.gyldigTil)}"),
         ],
       ),
     );

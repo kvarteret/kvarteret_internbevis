@@ -33,16 +33,7 @@ class LoggedInView extends StatelessWidget {
                         userProvider.user!.pingvinPoengSum,
                         userProvider.user!.dagensOrd,
                       ),
-                      BottomContainer(
-                        userProvider.user!.aktiveVerv.isNotEmpty
-                            ? userProvider.user!.aktiveVerv.first.gruppe
-                            : '',
-                        userProvider.user!.aktiveVerv.isNotEmpty
-                            ? userProvider.user!.aktiveVerv.first.navn
-                            : '',
-                        userProvider.user!.gyldigTil,
-                        userProvider.user!.aktiveVerv.isNotEmpty,
-                      )
+                      BottomContainer(userProvider.user!)
                     ],
                   )
                 : const NotRegisteredView(),

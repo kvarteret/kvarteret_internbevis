@@ -1,3 +1,5 @@
+import '../Services/TierManager.dart';
+
 class User {
   int id;
   String fornavn;
@@ -22,6 +24,9 @@ class User {
     required this.aktiveVerv,
     required this.dagensOrd,
   });
+
+  int get highestTier => TierManager().getHighestTier(aktiveVerv);
+  String get highestTierGroup => TierManager().getHighestTierGroup(aktiveVerv);
 
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
