@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:intern_bevis_kvarteret/Services/UserService.dart';
+import 'package:intern_bevis_kvarteret/Services/auth_service.dart';
 import 'package:intern_bevis_kvarteret/Views/LoginView/Components/CustomButton.dart';
 import 'package:intern_bevis_kvarteret/Views/LoginView/Components/CustomTextField.dart';
-import 'package:intern_bevis_kvarteret/auth_service.dart';
 
 class LoginBox extends StatefulWidget {
   final Function(bool, String) onOTPSent;
@@ -14,10 +13,11 @@ class LoginBox extends StatefulWidget {
 }
 
 class _LoginBoxState extends State<LoginBox> {
-  final _formKey = new GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
   TextEditingController emailController = TextEditingController();
   bool sendingOTP = false;
   String? emailErrorText;
+  final AuthService _authService = AuthService();
 
   @override
   Widget build(BuildContext context) {
@@ -70,36 +70,26 @@ class _LoginBoxState extends State<LoginBox> {
   }
 
   Future<void> sendOTP() async {
-    emailErrorText = null;
+    setState(() {
+      emailErrorText = null;
+    });
     if (_formKey.currentState!.validate()) {
       setState(() {
         sendingOTP = true;
       });
 
-      bool emailExists = await checkEmailExists(emailController.text);
-      if (emailExists) {
-        setState(() {
-          emailErrorText = null;
-        });
-        AuthService authService = AuthService();
-        await authService.signInWithEmail(emailController.text);
-
+      try {
+        await _authService.requestAccessToken(emailController.text);
         widget.onOTPSent(true, emailController.text);
-      } else {
+      } catch (e) {
         setState(() {
-          emailErrorText =
-              "Finner ikke mailen i personaldatabasen. Kontakt Kvarteret";
+          emailErrorText = e.toString();
+        });
+      } finally {
+        setState(() {
+          sendingOTP = false;
         });
       }
-
-      setState(() {
-        sendingOTP = false;
-      });
     }
-  }
-
-  Future<bool> checkEmailExists(String email) async {
-    UserService userService = UserService();
-    return await userService.userExists(email);
   }
 }

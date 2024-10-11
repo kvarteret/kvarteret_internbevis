@@ -1,23 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart'; // Import the services package
+import 'package:flutter/services.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/LoggedInView.dart';
 import 'package:intern_bevis_kvarteret/Views/LoginView/LoginView.dart';
-import 'package:intern_bevis_kvarteret/auth_service.dart';
+import 'package:intern_bevis_kvarteret/services/auth_service.dart';
 import 'package:intern_bevis_kvarteret/theme.dart';
 import 'package:provider/provider.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'Models/User.dart';
 import 'Providers/UserProvider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  const SUPABASE_URL = String.fromEnvironment('SUPABASE_URL', defaultValue: '');
-  const SUPABASE_API_KEY =
-      String.fromEnvironment('SUPABASE_API_KEY', defaultValue: "");
-  await Supabase.initialize(
-    url: SUPABASE_URL,
-    anonKey: SUPABASE_API_KEY,
-  );
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
@@ -25,12 +18,10 @@ void main() async {
   runApp(
     ChangeNotifierProvider(
       create: (context) => UserProvider(),
-      child: MyApp(),
+      child: const MyApp(),
     ),
   );
 }
-
-final supabase = Supabase.instance.client;
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -40,7 +31,12 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Kvarteret intern Demo',
       theme: AppTheme.theme,
-      home: const MyHomePage(),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const MyHomePage(),
+        '/home': (context) => const LoggedInView(),
+        '/login': (context) => const LoginView(),
+      },
     );
   }
 }
@@ -53,23 +49,32 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  final AuthService _authService = AuthService();
+
+  @override
+  void initState() {
+    super.initState();
+    _checkSavedCredentials();
+  }
+
+  Future<void> _checkSavedCredentials() async {
+    final credentials = await _authService.getSavedCredentials();
+    if (credentials['email'] != null && credentials['accessToken'] != null) {
+      final user = await _authService.getInternkortInformation(
+        credentials['email']!,
+        credentials['accessToken']!,
+      );
+      if (user != null) {
+        Provider.of<UserProvider>(context, listen: false).updateUser(user);
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (context) => const LoggedInView()),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final authService = AuthService();
-    return StreamBuilder(
-      stream: authService.currentUser,
-      builder: (BuildContext context, AsyncSnapshot<User?> snapshot) {
-        if (snapshot.connectionState == ConnectionState.active) {
-          final User? user = snapshot.data;
-          if (user != null) {
-            return const LoggedInView();
-          } else {
-            return LoginView();
-          }
-        } else {
-          return const CircularProgressIndicator();
-        }
-      },
-    );
+    return LoginView();
   }
 }

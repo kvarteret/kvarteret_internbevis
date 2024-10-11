@@ -8,7 +8,10 @@ class BottomContainer extends StatelessWidget {
   final String gruppe;
   final String verv;
   final DateTime gyldigTil;
-  const BottomContainer(this.gruppe, this.verv, this.gyldigTil, {super.key});
+  final bool isValid;
+
+  const BottomContainer(this.gruppe, this.verv, this.gyldigTil, this.isValid,
+      {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,15 +19,14 @@ class BottomContainer extends StatelessWidget {
       width: double.infinity,
       height: MediaQuery.of(context).size.height * 0.35,
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: Colors.grey),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           OrgInfo(gruppe, verv),
-          const SemesterBox("Gyldig bevis", "Høst 2021"),
+          SemesterBox(
+              "Status", isValid ? "Gyldig bevis" : "Ugyldig bevis", isValid),
           ValidText("Gyldig til: ${FormatUtils.formatDate(gyldigTil)}"),
         ],
       ),

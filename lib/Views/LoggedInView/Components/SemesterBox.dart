@@ -4,15 +4,21 @@ import 'package:intern_bevis_kvarteret/theme.dart';
 class SemesterBox extends StatelessWidget {
   final String status;
   final String semester;
-  const SemesterBox(this.status, this.semester);
+  final bool isValid;
+
+  const SemesterBox(this.status, this.semester, this.isValid);
 
   @override
   Widget build(BuildContext context) {
+    final backgroundColor = isValid
+        ? AppTheme.theme.colorScheme.secondary
+        : Color(0xFFAA0000); // Dark red color for invalid status
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: AppTheme.theme.colorScheme.secondary,
+        color: backgroundColor,
       ),
       width: MediaQuery.of(context).size.width * 0.9,
       child: Column(

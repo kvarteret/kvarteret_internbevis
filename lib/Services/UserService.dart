@@ -1,12 +1,13 @@
-import 'package:intern_bevis_kvarteret/main.dart';
+import 'package:intern_bevis_kvarteret/services/auth_service.dart';
+
 import '../Models/User.dart';
 
 class UserService {
-  Future<User> fetchUser(String email) async {
+  final AuthService _authService = AuthService();
+
+  Future<User?> fetchUser(String email, String accessToken) async {
     try {
-      var response =
-          await supabase.from('User').select().eq('email', email).single();
-      return User.fromJson(response);
+      return await _authService.getInternkortInformation(email, accessToken);
     } catch (error) {
       throw Exception('Failed to fetch user: $error');
     }
@@ -14,9 +15,8 @@ class UserService {
 
   Future<bool> userExists(String email) async {
     try {
-      var response =
-          await supabase.from('User').select().eq('email', email).maybeSingle();
-      return response != null;
+      // We'll use the requestAccessToken method to check if the user exists
+      return await _authService.requestAccessToken(email);
     } catch (error) {
       throw Exception('Failed to check if user exists: $error');
     }

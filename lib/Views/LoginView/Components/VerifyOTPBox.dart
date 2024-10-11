@@ -1,7 +1,9 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:intern_bevis_kvarteret/Views/LoginView/Components/CustomButton.dart';
 import 'package:intern_bevis_kvarteret/Views/LoginView/Components/CustomTextField.dart';
-import 'package:intern_bevis_kvarteret/auth_service.dart';
+import 'package:intern_bevis_kvarteret/services/auth_service.dart';
 
 class VerifyOTPBox extends StatefulWidget {
   final String email;
@@ -15,10 +17,11 @@ class VerifyOTPBox extends StatefulWidget {
 }
 
 class _VerifyOTPBoxState extends State<VerifyOTPBox> {
-  final _formKey = new GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
   TextEditingController oTPController = TextEditingController();
   String? otpErrorText;
   bool attemptedVerification = false;
+  final AuthService _authService = AuthService();
 
   @override
   Widget build(BuildContext context) {
@@ -88,24 +91,21 @@ class _VerifyOTPBoxState extends State<VerifyOTPBox> {
 
     if (_formKey.currentState!.validate()) {
       try {
-        AuthService authService = AuthService();
-        var response =
-            await authService.verifyOTP(oTPController.text, widget.email);
-        bool isValid = response.user != null;
-        if (isValid) {
-          widget.onOTPSent(true, widget.email);
+        final user = await _authService.getInternkortInformation(
+            widget.email, oTPController.text);
+        if (user != null) {
+          widget.onOTPSent(true, oTPController.text);
         } else {
           setState(() {
-            otpErrorText = "Ugyldig eller utløpt engangskode. Prøv igjen.";
+            otpErrorText = "Failed to fetch user data. Please try again.";
           });
-          _formKey.currentState!.validate();
         }
       } catch (error) {
         setState(() {
-          otpErrorText = "Ugyldig eller utløpt engangskode. Prøv igjen.";
+          otpErrorText = error.toString();
         });
-        _formKey.currentState!.validate();
       }
+      _formKey.currentState!.validate();
     }
   }
 
@@ -114,7 +114,16 @@ class _VerifyOTPBoxState extends State<VerifyOTPBox> {
       attemptedVerification = false;
       otpErrorText = null;
     });
-    AuthService authService = AuthService();
-    await authService.signInWithEmail(widget.email);
+    bool success = await _authService.requestAccessToken(widget.email);
+    if (success) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Ny kode er sendt til din e-post.')),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+            content: Text('Kunne ikke sende ny kode. Vennligst prøv igjen.')),
+      );
+    }
   }
 }
