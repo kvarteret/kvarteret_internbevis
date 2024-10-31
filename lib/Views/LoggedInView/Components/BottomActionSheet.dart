@@ -20,6 +20,7 @@ class BottomActionSheet extends StatelessWidget {
         'isDestructive': false,
         'onPressed': () {
           Navigator.pop(context);
+          Navigator.pushNamed(context, '/privacy');
         },
       },
       {

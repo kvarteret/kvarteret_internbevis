@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/LoggedInView.dart';
 import 'package:intern_bevis_kvarteret/Views/LoginView/LoginView.dart';
+import 'package:intern_bevis_kvarteret/Views/PrivacyPolicyView.dart';
 import 'package:intern_bevis_kvarteret/services/auth_service.dart';
 import 'package:intern_bevis_kvarteret/theme.dart';
 import 'package:provider/provider.dart';
@@ -27,6 +28,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'Kvarteret Internbevis',
       theme: AppTheme.theme,
       initialRoute: '/',
@@ -34,6 +36,7 @@ class MyApp extends StatelessWidget {
         '/': (context) => const MyHomePage(),
         '/home': (context) => const LoggedInView(),
         '/login': (context) => const LoginView(),
+        '/privacy': (context) => const PrivacyPolicyView(),
       },
     );
   }
