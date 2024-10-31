@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:intern_bevis_kvarteret/Providers/UserProvider.dart';
 import 'package:intern_bevis_kvarteret/Services/auth_service.dart';
 import 'package:intern_bevis_kvarteret/Views/LoginView/Components/CustomButton.dart';
 import 'package:intern_bevis_kvarteret/Views/LoginView/Components/CustomTextField.dart';
+import 'package:provider/provider.dart';
+import 'package:intern_bevis_kvarteret/Models/DemoUser.dart';
 
 class LoginBox extends StatefulWidget {
   final Function(bool, String) onOTPSent;
@@ -55,9 +58,19 @@ class _LoginBoxState extends State<LoginBox> {
               SizedBox(height: 24),
               sendingOTP
                   ? CircularProgressIndicator()
-                  : CustomButton(
-                      onPressed: sendOTP,
-                      text: "Logg inn",
+                  : Column(
+                      children: [
+                        CustomButton(
+                          onPressed: sendOTP,
+                          text: "Logg inn",
+                        ),
+                        SizedBox(height: 12),
+                        CustomButton(
+                          onPressed: () => handleDemoLogin(),
+                          text: "Prøv demo",
+                          secondary: true,
+                        ),
+                      ],
                     ),
               SizedBox(height: 16),
               Text(
@@ -94,5 +107,11 @@ class _LoginBoxState extends State<LoginBox> {
         });
       }
     }
+  }
+
+  void handleDemoLogin() {
+    final demoUser = Demouser.getDemoUser();
+    Provider.of<UserProvider>(context, listen: false).updateUser(demoUser);
+    Navigator.of(context).pushReplacementNamed('/home');
   }
 }
