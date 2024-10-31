@@ -1,8 +1,7 @@
-import 'package:flutter/services.dart';
-import 'package:provider/provider.dart';
-import 'package:uni_links/uni_links.dart';
 import 'package:flutter/material.dart';
-import '../services/auth_service.dart';
+import 'package:uni_links/uni_links.dart';
+import 'package:intern_bevis_kvarteret/Services/auth_service.dart';
+import 'package:provider/provider.dart';
 import '../Providers/UserProvider.dart';
 
 class DeepLinkService {
@@ -13,8 +12,8 @@ class DeepLinkService {
       if (initialLink != null) {
         await _handleLink(initialLink, context, email);
       }
-    } on PlatformException {
-      // Handle exception
+    } catch (e) {
+      print('Error handling initial deep link: $e');
     }
   }
 
@@ -23,13 +22,17 @@ class DeepLinkService {
       if (link != null) {
         await _handleLink(link, context, email);
       }
+    }, onError: (err) {
+      print('Error handling dynamic deep link: $err');
     });
   }
 
   static Future<void> _handleLink(
       String link, BuildContext context, String email) async {
+    print('Handling deep link: $link'); // Debug print
     final uri = Uri.parse(link);
     final accessToken = uri.queryParameters['accessToken'];
+    print('Access token from deep link: $accessToken'); // Debug print
 
     if (accessToken != null) {
       final authService = AuthService();

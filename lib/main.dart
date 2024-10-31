@@ -7,6 +7,7 @@ import 'package:intern_bevis_kvarteret/services/auth_service.dart';
 import 'package:intern_bevis_kvarteret/theme.dart';
 import 'package:provider/provider.dart';
 import 'Providers/UserProvider.dart';
+import 'Services/deep_link_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -56,6 +57,7 @@ class _MyHomePageState extends State<MyHomePage> {
   void initState() {
     super.initState();
     _checkSavedCredentials();
+    _initializeDeepLinks();
   }
 
   Future<void> _checkSavedCredentials() async {
@@ -66,12 +68,19 @@ class _MyHomePageState extends State<MyHomePage> {
         credentials['accessToken']!,
       );
       if (user != null) {
-        Provider.of<UserProvider>(context, listen: false).updateUser(user);
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (context) => const LoggedInView()),
-        );
+        if (mounted) {
+          Provider.of<UserProvider>(context, listen: false).updateUser(user);
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (context) => const LoggedInView()),
+          );
+        }
       }
     }
+  }
+
+  void _initializeDeepLinks() {
+    DeepLinkService.handleInitialLink(context, '');
+    DeepLinkService.handleDynamicLinks(context, '');
   }
 
   @override
