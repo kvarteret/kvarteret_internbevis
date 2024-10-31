@@ -63,21 +63,11 @@ class _LoginViewState extends State<LoginView> {
                       ),
                       child: LoginBox(
                         onOTPSent: (bool sentOTP, String email) async {
-                          bool success =
-                              await _authService.requestAccessToken(email);
-                          if (success) {
-                            FocusScope.of(context).unfocus();
-                            setState(() {
-                              this.sentOTP = sentOTP;
-                              this.email = email;
-                            });
-                          } else {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                  content: Text(
-                                      'Failed to send access token. Please try again.')),
-                            );
-                          }
+                          FocusScope.of(context).unfocus();
+                          setState(() {
+                            this.sentOTP = sentOTP;
+                            this.email = email;
+                          });
                         },
                       ),
                     ),
