@@ -21,20 +21,34 @@ class LoggedInView extends StatelessWidget {
         child: userProvider.isLoading
             ? const Center(child: CircularProgressIndicator())
             : userProvider.user != null
-                ? Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Header(),
-                      UserImage(userProvider.user!.bildeUrl ?? ''),
-                      UserInfo(
-                        userProvider.user!.fornavn,
-                        userProvider.user!.etternavn,
-                        userProvider.user!.fodselsdato,
-                        userProvider.user!.pingvinPoengSum,
-                        userProvider.user!.dagensOrd,
-                      ),
-                      BottomContainer(userProvider.user!)
-                    ],
+                ? SafeArea(
+                    child: Column(
+                      children: [
+                        const Header(),
+                        Expanded(
+                          flex: 4,
+                          child: Center(
+                            child: UserImage(userProvider.user!.bildeUrl ?? ''),
+                          ),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: Center(
+                            child: UserInfo(
+                              userProvider.user!.fornavn,
+                              userProvider.user!.etternavn,
+                              userProvider.user!.fodselsdato,
+                              userProvider.user!.pingvinPoengSum,
+                              userProvider.user!.dagensOrd,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          flex: 4,
+                          child: BottomContainer(userProvider.user!),
+                        ),
+                      ],
+                    ),
                   )
                 : const NotRegisteredView(),
       ),

@@ -7,7 +7,7 @@ class UserImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CircleAvatar(
-      radius: 129,
+      radius: MediaQuery.of(context).size.width * 0.35,
       backgroundImage: Image.network(
         bildeUrl,
       ).image,

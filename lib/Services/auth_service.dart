@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:http/http.dart' as http;
 import 'package:intern_bevis_kvarteret/Models/User.dart';
 import 'dart:convert';

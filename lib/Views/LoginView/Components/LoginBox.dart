@@ -21,49 +21,52 @@ class _LoginBoxState extends State<LoginBox> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: Colors.grey),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      width: MediaQuery.of(context).size.width * 0.9,
-      height: MediaQuery.of(context).size.height * 0.7,
-      child: Form(
-        key: _formKey,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            const Column(
-              children: [
-                SizedBox(height: 20),
-                Text(
-                  "Logg inn",
-                  style: TextStyle(fontSize: 25, fontWeight: FontWeight.w500),
-                ),
-                Divider(
-                  color: Colors.black,
-                  thickness: 2,
-                  indent: 20,
-                  endIndent: 20,
-                ),
-              ],
+    return SingleChildScrollView(
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              blurRadius: 10,
+              offset: Offset(0, 5),
             ),
-            Container(),
-            CustomTextField(
-              icon: const Icon(Icons.mail),
-              hintText: "eksempel@mail.no",
-              controller: emailController,
-              validator: (value) => emailErrorText,
-            ),
-            sendingOTP
-                ? const CircularProgressIndicator()
-                : CustomButton(
-                    onPressed: sendOTP,
-                    text: "Logg inn",
-                  ),
           ],
+        ),
+        width: MediaQuery.of(context).size.width * 0.9,
+        padding: EdgeInsets.all(24),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                "Logg inn",
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 24),
+              CustomTextField(
+                icon: const Icon(Icons.mail),
+                hintText: "eksempel@mail.no",
+                controller: emailController,
+                validator: (value) => emailErrorText,
+              ),
+              SizedBox(height: 24),
+              sendingOTP
+                  ? CircularProgressIndicator()
+                  : CustomButton(
+                      onPressed: sendOTP,
+                      text: "Logg inn",
+                    ),
+              SizedBox(height: 16),
+              Text(
+                "Ved å logge inn godtar du våre vilkår og betingelser.",
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 12, color: Colors.grey),
+              ),
+            ],
+          ),
         ),
       ),
     );
