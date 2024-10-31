@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:internkort.kvarteret.no</string>
+		<string>applinks:internbevis.kvarteret.no</string>
 	</array>
 </dict>
 </plist>

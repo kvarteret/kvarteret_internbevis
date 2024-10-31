@@ -54,10 +54,10 @@
 			<dict>
 				<key>CFBundleURLSchemes</key>
 				<array>
-					<string>internkort</string>
+					<string>internbevis</string>
 				</array>
 				<key>CFBundleURLName</key>
-				<string>internkort.kvarteret.no</string>
+				<string>internbevis.kvarteret.no</string>
 			</dict>
 		</array>
 	</dict>
