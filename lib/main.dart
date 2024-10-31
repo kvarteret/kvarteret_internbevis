@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/LoggedInView.dart';
 import 'package:intern_bevis_kvarteret/Views/LoginView/LoginView.dart';
+import 'package:intern_bevis_kvarteret/Views/PrivacyPolicyView.dart';
 import 'package:intern_bevis_kvarteret/services/auth_service.dart';
 import 'package:intern_bevis_kvarteret/theme.dart';
 import 'package:provider/provider.dart';
 import 'Providers/UserProvider.dart';
+import 'Services/deep_link_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,6 +29,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'Kvarteret Internbevis',
       theme: AppTheme.theme,
       initialRoute: '/',
@@ -34,6 +37,7 @@ class MyApp extends StatelessWidget {
         '/': (context) => const MyHomePage(),
         '/home': (context) => const LoggedInView(),
         '/login': (context) => const LoginView(),
+        '/privacy': (context) => const PrivacyPolicyView(),
       },
     );
   }
@@ -53,6 +57,7 @@ class _MyHomePageState extends State<MyHomePage> {
   void initState() {
     super.initState();
     _checkSavedCredentials();
+    _initializeDeepLinks();
   }
 
   Future<void> _checkSavedCredentials() async {
@@ -63,12 +68,19 @@ class _MyHomePageState extends State<MyHomePage> {
         credentials['accessToken']!,
       );
       if (user != null) {
-        Provider.of<UserProvider>(context, listen: false).updateUser(user);
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (context) => const LoggedInView()),
-        );
+        if (mounted) {
+          Provider.of<UserProvider>(context, listen: false).updateUser(user);
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (context) => const LoggedInView()),
+          );
+        }
       }
     }
+  }
+
+  void _initializeDeepLinks() {
+    DeepLinkService.handleInitialLink(context, '');
+    DeepLinkService.handleDynamicLinks(context, '');
   }
 
   @override

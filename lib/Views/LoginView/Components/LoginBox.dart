@@ -73,10 +73,17 @@ class _LoginBoxState extends State<LoginBox> {
                       ],
                     ),
               SizedBox(height: 16),
-              Text(
-                "Ved å logge inn godtar du våre vilkår og betingelser.",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 12, color: Colors.grey),
+              TextButton(
+                onPressed: () => Navigator.pushNamed(context, '/privacy'),
+                child: Text(
+                  "Ved å logge inn godtar du våre vilkår og personvernerklæring.",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Theme.of(context).colorScheme.tertiary,
+                    decoration: TextDecoration.underline,
+                  ),
+                ),
               ),
             ],
           ),
