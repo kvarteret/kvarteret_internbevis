@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:intern_bevis_kvarteret/auth_service.dart';
-import '../Models/User.dart';
-import '../Services/UserService.dart';
+import 'package:flutter/foundation.dart';
+import 'package:intern_bevis_kvarteret/Models/User.dart';
+import '../services/auth_service.dart';
 
 class UserProvider with ChangeNotifier {
   User? _user;
@@ -12,37 +11,47 @@ class UserProvider with ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
 
-  final UserService _userService = UserService();
   final AuthService _authService = AuthService();
 
   UserProvider() {
-    _authService.currentUser.listen((user) {
-      if (user != null) {
-        fetchUser(user.email!);
-      } else {
-        _user = null;
-        notifyListeners();
-      }
-    });
+    _loadSavedUser();
   }
 
-  void updateUser(User user) {
+  Future<void> _loadSavedUser() async {
+    final credentials = await _authService.getSavedCredentials();
+    if (credentials['email'] != null && credentials['accessToken'] != null) {
+      await fetchUser(credentials['email']!, credentials['accessToken']!);
+    }
+  }
+
+  void updateUser(User? user) {
     _user = user;
     notifyListeners();
   }
 
-  Future<void> fetchUser(String email) async {
+  Future<void> fetchUser(String email, String accessToken) async {
     _isLoading = true;
     notifyListeners();
 
     try {
-      _user = await _userService.fetchUser(email);
-      _error = null;
+      final userData =
+          await _authService.getInternkortInformation(email, accessToken);
+      if (userData != null) {
+        _user = userData;
+        _error = null;
+      } else {
+        _error = 'Failed to fetch user data';
+      }
     } catch (e) {
       _error = e.toString();
     } finally {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  Future<void> logout() async {
+    await _authService.clearCredentials();
+    updateUser(null);
   }
 }

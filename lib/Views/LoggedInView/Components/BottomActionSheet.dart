@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
-
-import '../../../auth_service.dart';
+import 'package:intern_bevis_kvarteret/Services/auth_service.dart';
 
 class BottomActionSheet extends StatelessWidget {
   const BottomActionSheet({super.key});
@@ -27,10 +26,11 @@ class BottomActionSheet extends StatelessWidget {
         'title': 'Logout',
         'icon': Icons.logout,
         'isDestructive': true,
-        'onPressed': () {
+        'onPressed': () async {
           Navigator.pop(context);
           AuthService authService = AuthService();
-          authService.signOut();
+          await authService.clearCredentials();
+          Navigator.of(context).pushReplacementNamed('/login');
         },
       },
     ];

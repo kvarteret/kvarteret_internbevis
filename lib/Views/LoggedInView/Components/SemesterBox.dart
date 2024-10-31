@@ -4,31 +4,97 @@ import 'package:intern_bevis_kvarteret/theme.dart';
 class SemesterBox extends StatelessWidget {
   final String status;
   final String semester;
-  const SemesterBox(this.status, this.semester);
+  final bool isValid;
+  final int tier;
+
+  const SemesterBox(this.status, this.semester, this.isValid, this.tier);
 
   @override
   Widget build(BuildContext context) {
+    final backgroundColor = _getBackgroundColor(context);
+    final icon = _getTierIcon();
+
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        color: AppTheme.theme.colorScheme.secondary,
+        borderRadius: BorderRadius.circular(15),
+        color: backgroundColor,
       ),
       width: MediaQuery.of(context).size.width * 0.9,
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              icon,
+              const SizedBox(width: 8),
+              Text(
+                "Trinn $tier",
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
           Text(
             status,
-            style:
-                TextStyle(color: Colors.white.withOpacity(0.7), fontSize: 20),
+            style: TextStyle(
+              color: Colors.white.withOpacity(0.8),
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+            ),
           ),
+          const SizedBox(height: 2),
           Text(
             semester,
             style: const TextStyle(
-                color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+              color: Colors.white,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ],
       ),
     );
+  }
+
+  Color _getBackgroundColor(BuildContext context) {
+    if (!isValid) {
+      return Color(0xFFAA0000); // Dark red color for invalid status
+    }
+    switch (tier) {
+      case 1:
+        return Colors.green.shade600;
+      case 2:
+        return Colors.orange.shade700;
+      case 3:
+        return AppTheme.theme.colorScheme.secondary;
+      case 4:
+        return Colors.blue.shade700;
+      default:
+        return AppTheme.theme.colorScheme.secondary;
+    }
+  }
+
+  Icon _getTierIcon() {
+    const double iconSize = 24;
+    const color = Colors.white;
+
+    switch (tier) {
+      case 1:
+        return const Icon(Icons.school, color: color, size: iconSize);
+      case 2:
+        return const Icon(Icons.group, color: color, size: iconSize);
+      case 3:
+        return const Icon(Icons.home, color: color, size: iconSize);
+      case 4:
+        return const Icon(Icons.business, color: color, size: iconSize);
+      default:
+        return const Icon(Icons.person, color: color, size: iconSize);
+    }
   }
 }

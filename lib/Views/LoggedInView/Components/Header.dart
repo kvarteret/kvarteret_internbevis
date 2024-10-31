@@ -6,37 +6,34 @@ class Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        const SizedBox(
-          height: 30,
-        ),
-        Stack(
-          children: [
-            const Align(
-              alignment: Alignment.center,
-              child: Text(
-                "Kvarteret",
-                style: TextStyle(
-                  fontSize: 25,
-                  fontWeight: FontWeight.w600,
-                ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      child: Stack(
+        children: [
+          const Align(
+            alignment: Alignment.center,
+            child: Text(
+              "Kvarteret",
+              style: TextStyle(
+                fontSize: 25,
+                fontWeight: FontWeight.w600,
               ),
             ),
-            Align(
-              alignment: Alignment.centerRight,
-              child: IconButton(
-                icon: const Icon(Icons.menu),
-                onPressed: () {
-                  showModalBottomSheet(
-                      context: context,
-                      builder: (context) => const BottomActionSheet());
-                },
-              ),
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: IconButton(
+              icon: const Icon(Icons.menu),
+              onPressed: () {
+                showModalBottomSheet(
+                  context: context,
+                  builder: (context) => const BottomActionSheet(),
+                );
+              },
             ),
-          ],
-        ),
-      ],
+          ),
+        ],
+      ),
     );
   }
 }

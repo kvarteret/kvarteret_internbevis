@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:intern_bevis_kvarteret/Services/UserService.dart';
+import 'package:intern_bevis_kvarteret/Providers/UserProvider.dart';
+import 'package:intern_bevis_kvarteret/Services/auth_service.dart';
 import 'package:intern_bevis_kvarteret/Views/LoginView/Components/CustomButton.dart';
 import 'package:intern_bevis_kvarteret/Views/LoginView/Components/CustomTextField.dart';
-import 'package:intern_bevis_kvarteret/auth_service.dart';
+import 'package:provider/provider.dart';
+import 'package:intern_bevis_kvarteret/Models/DemoUser.dart';
 
 class LoginBox extends StatefulWidget {
   final Function(bool, String) onOTPSent;
@@ -14,92 +16,102 @@ class LoginBox extends StatefulWidget {
 }
 
 class _LoginBoxState extends State<LoginBox> {
-  final _formKey = new GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
   TextEditingController emailController = TextEditingController();
   bool sendingOTP = false;
   String? emailErrorText;
+  final AuthService _authService = AuthService();
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: Colors.grey),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      width: MediaQuery.of(context).size.width * 0.9,
-      height: MediaQuery.of(context).size.height * 0.7,
-      child: Form(
-        key: _formKey,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            const Column(
-              children: [
-                SizedBox(height: 20),
-                Text(
-                  "Logg inn",
-                  style: TextStyle(fontSize: 25, fontWeight: FontWeight.w500),
-                ),
-                Divider(
-                  color: Colors.black,
-                  thickness: 2,
-                  indent: 20,
-                  endIndent: 20,
-                ),
-              ],
+    return SingleChildScrollView(
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              blurRadius: 10,
+              offset: Offset(0, 5),
             ),
-            Container(),
-            CustomTextField(
-              icon: const Icon(Icons.mail),
-              hintText: "eksempel@mail.no",
-              controller: emailController,
-              validator: (value) => emailErrorText,
-            ),
-            sendingOTP
-                ? const CircularProgressIndicator()
-                : CustomButton(
-                    onPressed: sendOTP,
-                    text: "Logg inn",
-                  ),
           ],
+        ),
+        width: MediaQuery.of(context).size.width * 0.9,
+        padding: EdgeInsets.all(24),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                "Logg inn",
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 24),
+              CustomTextField(
+                icon: const Icon(Icons.mail),
+                hintText: "eksempel@mail.no",
+                controller: emailController,
+                validator: (value) => emailErrorText,
+              ),
+              SizedBox(height: 24),
+              sendingOTP
+                  ? CircularProgressIndicator()
+                  : Column(
+                      children: [
+                        CustomButton(
+                          onPressed: sendOTP,
+                          text: "Logg inn",
+                        ),
+                        SizedBox(height: 12),
+                        CustomButton(
+                          onPressed: () => handleDemoLogin(),
+                          text: "Prøv demo",
+                          secondary: true,
+                        ),
+                      ],
+                    ),
+              SizedBox(height: 16),
+              Text(
+                "Ved å logge inn godtar du våre vilkår og betingelser.",
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 12, color: Colors.grey),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
   Future<void> sendOTP() async {
-    emailErrorText = null;
+    setState(() {
+      emailErrorText = null;
+    });
     if (_formKey.currentState!.validate()) {
       setState(() {
         sendingOTP = true;
       });
 
-      bool emailExists = await checkEmailExists(emailController.text);
-      if (emailExists) {
-        setState(() {
-          emailErrorText = null;
-        });
-        AuthService authService = AuthService();
-        await authService.signInWithEmail(emailController.text);
-
+      try {
+        await _authService.requestAccessToken(emailController.text);
         widget.onOTPSent(true, emailController.text);
-      } else {
+      } catch (e) {
         setState(() {
-          emailErrorText =
-              "Finner ikke mailen i personaldatabasen. Kontakt Kvarteret";
+          emailErrorText = e.toString();
+        });
+      } finally {
+        setState(() {
+          sendingOTP = false;
         });
       }
-
-      setState(() {
-        sendingOTP = false;
-      });
     }
   }
 
-  Future<bool> checkEmailExists(String email) async {
-    UserService userService = UserService();
-    return await userService.userExists(email);
+  void handleDemoLogin() {
+    final demoUser = Demouser.getDemoUser();
+    Provider.of<UserProvider>(context, listen: false).updateUser(demoUser);
+    Navigator.of(context).pushReplacementNamed('/home');
   }
 }
