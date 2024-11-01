@@ -7,8 +7,15 @@ class SemesterBox extends StatelessWidget {
   final String semester;
   final bool isValid;
   final int tier;
+  final VoidCallback onTap;
 
-  const SemesterBox(this.status, this.semester, this.isValid, this.tier);
+  const SemesterBox(
+    this.status,
+    this.semester,
+    this.isValid,
+    this.tier, {
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -18,53 +25,56 @@ class SemesterBox extends StatelessWidget {
         ? MediaQuery.of(context).size.width * 0.9
         : MediaQuery.of(context).size.width * 0.7;
 
-    return Container(
-      padding: EdgeInsets.symmetric(
-        vertical: ResponsiveHelper.isMobile(context) ? 12 : 16,
-        horizontal: ResponsiveHelper.isMobile(context) ? 20 : 30,
-      ),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(15),
-        color: backgroundColor,
-      ),
-      width: containerWidth,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              icon,
-              const SizedBox(width: 8),
-              Text(
-                "Trinn $tier",
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          vertical: ResponsiveHelper.isMobile(context) ? 12 : 16,
+          horizontal: ResponsiveHelper.isMobile(context) ? 20 : 30,
+        ),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(15),
+          color: backgroundColor,
+        ),
+        width: containerWidth,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                icon,
+                const SizedBox(width: 8),
+                Text(
+                  "Trinn $tier",
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              status,
+              style: TextStyle(
+                color: Colors.white.withOpacity(0.8),
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
               ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            status,
-            style: TextStyle(
-              color: Colors.white.withOpacity(0.8),
-              fontSize: 16,
-              fontWeight: FontWeight.w500,
             ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            semester,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
+            const SizedBox(height: 2),
+            Text(
+              semester,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

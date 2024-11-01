@@ -3,15 +3,34 @@ import 'package:intern_bevis_kvarteret/Utils/error_boundry.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/Components/BottomContainer.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/Components/UserImage.dart';
 import 'package:intern_bevis_kvarteret/theme.dart';
-import 'package:intern_bevis_kvarteret/utils/responsive_helper.dart';
 import 'package:provider/provider.dart';
 import '../../Providers/UserProvider.dart';
 import '../NotRegisteredView/NotRegisteredView.dart';
 import 'Components/Header.dart';
 import 'Components/UserInfo.dart';
 
-class LoggedInView extends StatelessWidget {
+class LoggedInView extends StatefulWidget {
   const LoggedInView({Key? key}) : super(key: key);
+
+  @override
+  State<LoggedInView> createState() => _LoggedInViewState();
+}
+
+class _LoggedInViewState extends State<LoggedInView> {
+  bool _animate = false;
+
+  void _triggerAnimation() {
+    setState(() {
+      _animate = true;
+    });
+    Future.delayed(const Duration(milliseconds: 1500), () {
+      if (mounted) {
+        setState(() {
+          _animate = false;
+        });
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +49,7 @@ class LoggedInView extends StatelessWidget {
                       child: Column(
                         children: [
                           const SizedBox(
-                            height: 56, // Fixed height for header
+                            height: 56,
                             child: Header(),
                           ),
                           Expanded(
@@ -38,6 +57,7 @@ class LoggedInView extends StatelessWidget {
                             child: Center(
                               child: UserImage(
                                 userProvider.user!.bildeUrl ?? '',
+                                animate: _animate,
                               ),
                             ),
                           ),
@@ -55,7 +75,10 @@ class LoggedInView extends StatelessWidget {
                           ),
                           Expanded(
                             flex: isSmallScreen ? 45 : 40,
-                            child: BottomContainer(userProvider.user!),
+                            child: BottomContainer(
+                              userProvider.user!,
+                              onSemesterBoxTap: _triggerAnimation,
+                            ),
                           ),
                         ],
                       ),

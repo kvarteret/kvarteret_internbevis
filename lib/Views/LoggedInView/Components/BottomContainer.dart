@@ -7,8 +7,9 @@ import 'package:intern_bevis_kvarteret/Views/LoggedInView/Components/ValidText.d
 
 class BottomContainer extends StatelessWidget {
   final User user;
+  final VoidCallback onSemesterBoxTap;
 
-  const BottomContainer(this.user, {super.key});
+  const BottomContainer(this.user, {required this.onSemesterBoxTap, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +25,12 @@ class BottomContainer extends StatelessWidget {
           OrgInfo(user.highestTierGroup,
               user.aktiveVerv.isNotEmpty ? user.aktiveVerv.first.navn : ''),
           SemesterBox(
-              "Status",
-              user.aktiveVerv.isNotEmpty ? "Gyldig bevis" : "Ugyldig bevis",
-              user.aktiveVerv.isNotEmpty,
-              user.highestTier),
+            "Status",
+            user.aktiveVerv.isNotEmpty ? "Gyldig bevis" : "Ugyldig bevis",
+            user.aktiveVerv.isNotEmpty,
+            user.highestTier,
+            onTap: onSemesterBoxTap,
+          ),
           ValidText("Gyldig til: ${FormatUtils.formatDate(user.gyldigTil)}"),
         ],
       ),
