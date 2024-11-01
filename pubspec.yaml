@@ -84,8 +84,8 @@ flutter:
   assets:
     - assets/images/bg-image.png
     - assets/images/launch.png
-    - assets/privacy_no.md
-    - assets/privacy_en.md
+    - assets/privacy/privacy_no.md
+    - assets/privacy/privacy_en.md
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware

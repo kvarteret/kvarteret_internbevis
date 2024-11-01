@@ -1,16 +1,15 @@
-# Personvernerklæring for Kvarteret Internbevis på engelsk
+# Personvernerklæring for Kvarteret Internbevis
 
 ## Om appen
-Kvarteret Internbevis er en app som lar aktive medlemmer i Kvarteret se sitt medlemsbevis digitalt. Appen er utviklet for å gjøre det enklere for medlemmer å dokumentere sitt medlemskap og tilgangsnivå i organisasjonen.
+Kvarteret Internbevis er en app som lar aktive medlemmer på Kvarteret se sitt medlemsbevis digitalt. Appen er utviklet for å gjøre det enklere for medlemmer å vise sitt medlemskap og trinnivå.
 
 ## Hvilke personopplysninger vi behandler
 Appen behandler følgende personopplysninger:
 - Navn
 - E-postadresse
 - Fødselsdato
-- Verv og tilgangsnivå i organisasjonen
+- Verv og tilknytning i organisasjonen
 - Profilbilde
-- Pingvin Poeng
 - Medlemskapsstatus
 
 ## Hvordan vi bruker personopplysningene
@@ -25,19 +24,16 @@ Appen lagrer ingen nye personopplysninger. All informasjon som vises i appen hen
 ## Sikkerhet
 - Innlogging skjer via en sikker to-faktor autentisering med e-post
 - Ingen personopplysninger lagres lokalt på enheten
-- All kommunikasjon med serveren er kryptert
 
 ## Deling av personopplysninger
-Vi deler ikke dine personopplysninger med tredjeparter. Informasjonen som vises i appen er kun tilgjengelig for deg og autorisert personell i Kvarteret.
+Vi deler ikke dine personopplysninger med tredjeparter. Informasjonen som vises i appen er kun tilgjengelig for deg og autorisert personell på Kvarteret.
 
 ## Dine rettigheter
 Du har rett til å:
 - Få innsyn i hvilke personopplysninger vi har om deg
 - Kreve retting av feilaktige opplysninger
-- Kreve sletting av dine personopplysninger
-- Trekke tilbake samtykke til behandling av personopplysninger
 
-For å utøve disse rettighetene, kontakt personvernansvarlig i Kvarteret.
+For å utøve disse rettighetene, kontakt it-ansvarlig på Kvarteret.
 
 ## Endringer i personvernerklæringen
 Vi forbeholder oss retten til å oppdatere denne personvernerklæringen. Større endringer vil bli varslet via e-post eller i appen.

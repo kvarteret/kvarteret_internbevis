@@ -8,7 +8,7 @@ class PrivacyPolicyView extends StatelessWidget {
 
   Future<String> loadPrivacyPolicy(BuildContext context) async {
     final locale = Localizations.localeOf(context).languageCode;
-    return await rootBundle.loadString('privacy_${locale}.md');
+    return await rootBundle.loadString('assets/privacy/privacy_${locale}.md');
   }
 
   @override

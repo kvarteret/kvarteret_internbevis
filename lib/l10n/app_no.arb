@@ -23,5 +23,6 @@
     "language": "Språk",
     "norwegian": "Norsk",
     "english": "English",
-    "settings": "Innstillinger"
+    "settings": "Innstillinger",
+    "couldNotFetchData": "Kunne ikke hente inn data. Prøv igjen."
 }

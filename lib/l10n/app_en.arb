@@ -23,5 +23,6 @@
     "language": "Language",
     "norwegian": "Norwegian",
     "english": "English",
-    "settings": "Settings"
+    "settings": "Settings",
+    "couldNotFetchData": "Could not fetch data. Please try again."
 }
