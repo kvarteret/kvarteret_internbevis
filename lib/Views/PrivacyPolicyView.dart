@@ -1,26 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class PrivacyPolicyView extends StatelessWidget {
   const PrivacyPolicyView({Key? key}) : super(key: key);
 
-  Future<String> loadPrivacyPolicy() async {
-    return await rootBundle.loadString('privacy.md');
+  Future<String> loadPrivacyPolicy(BuildContext context) async {
+    final locale = Localizations.localeOf(context).languageCode;
+    return await rootBundle.loadString('privacy_${locale}.md');
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Personvernerklæring'),
+        title: Text(AppLocalizations.of(context)!.privacy),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),
       ),
       body: FutureBuilder<String>(
-        future: loadPrivacyPolicy(),
+        future: loadPrivacyPolicy(context),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
@@ -32,32 +34,7 @@ class PrivacyPolicyView extends StatelessWidget {
             );
           }
 
-          if (!snapshot.hasData) {
-            return const Center(
-              child: Text('No privacy policy found'),
-            );
-          }
-
-          return Markdown(
-            data: snapshot.data!,
-            styleSheet: MarkdownStyleSheet(
-              h1: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
-              h2: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
-              p: const TextStyle(
-                fontSize: 16,
-              ),
-              listBullet: const TextStyle(
-                fontSize: 16,
-              ),
-            ),
-            padding: const EdgeInsets.all(16.0),
-          );
+          return Markdown(data: snapshot.data!);
         },
       ),
     );

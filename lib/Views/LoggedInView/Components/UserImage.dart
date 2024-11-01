@@ -21,7 +21,7 @@ class UserImage extends StatelessWidget {
     return CircleAvatar(
       radius: finalRadius,
       child: ClipOval(
-        child: bildeUrl.startsWith('images/')
+        child: bildeUrl.startsWith('assets/images/')
             ? Image(
                 image: AssetImage(bildeUrl),
                 fit: BoxFit.cover,
