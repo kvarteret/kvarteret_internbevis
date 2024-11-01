@@ -112,7 +112,7 @@ class _VerifyOTPBoxState extends State<VerifyOTPBox> {
           widget.onOTPSent(true, oTPController.text);
         } else {
           setState(() {
-            otpErrorText = "Failed to fetch user data. Please try again.";
+            otpErrorText = "Kunne ikke hente inn data. Prøv igjen.";
           });
         }
       } catch (error) {

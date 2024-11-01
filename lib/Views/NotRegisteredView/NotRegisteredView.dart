@@ -13,13 +13,13 @@ class NotRegisteredView extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text('You are not registered.'),
+          Text('Du er ikke registrert.'),
           ElevatedButton(
             onPressed: () async {
               await userProvider.logout();
               Navigator.of(context).pushReplacementNamed('/login');
             },
-            child: const Text('Log out'),
+            child: const Text('Logg ut'),
           ),
         ],
       ),

@@ -24,7 +24,7 @@ class BottomActionSheet extends StatelessWidget {
         },
       },
       {
-        'title': 'Logout',
+        'title': 'Logg ut',
         'icon': Icons.logout,
         'isDestructive': true,
         'onPressed': () async {
