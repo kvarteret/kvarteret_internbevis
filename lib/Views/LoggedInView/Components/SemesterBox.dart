@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intern_bevis_kvarteret/theme.dart';
+import 'package:intern_bevis_kvarteret/utils/responsive_helper.dart';
 
 class SemesterBox extends StatelessWidget {
   final String status;
@@ -13,14 +14,20 @@ class SemesterBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final backgroundColor = _getBackgroundColor(context);
     final icon = _getTierIcon();
+    final containerWidth = ResponsiveHelper.isMobile(context)
+        ? MediaQuery.of(context).size.width * 0.9
+        : MediaQuery.of(context).size.width * 0.7;
 
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+      padding: EdgeInsets.symmetric(
+        vertical: ResponsiveHelper.isMobile(context) ? 12 : 16,
+        horizontal: ResponsiveHelper.isMobile(context) ? 20 : 30,
+      ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15),
         color: backgroundColor,
       ),
-      width: MediaQuery.of(context).size.width * 0.9,
+      width: containerWidth,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

@@ -8,6 +8,7 @@ import 'package:intern_bevis_kvarteret/theme.dart';
 import 'package:provider/provider.dart';
 import 'Providers/UserProvider.dart';
 import 'Services/deep_link_service.dart';
+import 'Utils/error_boundry.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,9 +17,11 @@ void main() async {
     DeviceOrientation.portraitDown,
   ]);
   runApp(
-    ChangeNotifierProvider(
-      create: (context) => UserProvider(),
-      child: const MyApp(),
+    ErrorBoundary(
+      child: ChangeNotifierProvider(
+        create: (context) => UserProvider(),
+        child: const MyApp(),
+      ),
     ),
   );
 }
