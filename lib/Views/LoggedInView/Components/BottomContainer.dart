@@ -26,12 +26,14 @@ class BottomContainer extends StatelessWidget {
           OrgInfo(user.highestTierGroup,
               user.aktiveVerv.isNotEmpty ? user.aktiveVerv.first.navn : ''),
           SemesterBox(
-              "Status",
-              user.aktiveVerv.isNotEmpty
-                  ? AppLocalizations.of(context)!.validProof
-                  : AppLocalizations.of(context)!.invalidProof,
-              user.aktiveVerv.isNotEmpty,
-              user.highestTier),
+            "Status",
+            user.aktiveVerv.isNotEmpty
+                ? AppLocalizations.of(context)!.validProof
+                : AppLocalizations.of(context)!.invalidProof,
+            user.aktiveVerv.isNotEmpty,
+            user.highestTier,
+            onTap: onSemesterBoxTap,
+          ),
           ValidText(AppLocalizations.of(context)!
               .validUntil(FormatUtils.formatDate(user.gyldigTil))),
         ],
