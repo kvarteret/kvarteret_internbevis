@@ -10,24 +10,31 @@ class UserImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final availableHeight = MediaQuery.of(context).size.height;
+    final isSmallScreen = availableHeight < 600;
+    final calculatedRadius = isSmallScreen
+        ? (availableHeight * 0.12) // 12% of screen height for small screens
+        : (availableHeight * 0.15); // 15% of screen height for larger screens
+
+    final finalRadius = radius ?? calculatedRadius;
+
     return CircleAvatar(
-      radius: radius ?? ResponsiveHelper.getImageRadius(context),
+      radius: finalRadius,
       child: ClipOval(
         child: bildeUrl.startsWith('images/')
             ? Image(
                 image: AssetImage(bildeUrl),
                 fit: BoxFit.cover,
-                width: (radius ?? ResponsiveHelper.getImageRadius(context)) * 2,
-                height:
-                    (radius ?? ResponsiveHelper.getImageRadius(context)) * 2,
+                width: finalRadius * 2,
+                height: finalRadius * 2,
               )
             : CachedNetworkImage(
                 imageUrl: bildeUrl,
                 fit: BoxFit.cover,
-                width: (radius ?? ResponsiveHelper.getImageRadius(context)) * 2,
-                height:
-                    (radius ?? ResponsiveHelper.getImageRadius(context)) * 2,
-                placeholder: (context, url) => CircularProgressIndicator(),
+                width: finalRadius * 2,
+                height: finalRadius * 2,
+                placeholder: (context, url) =>
+                    const CircularProgressIndicator(),
                 errorWidget: (context, url, error) => Icon(
                   Icons.error,
                   size: ResponsiveHelper.isMobile(context) ? 24 : 32,

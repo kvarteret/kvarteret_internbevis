@@ -73,4 +73,19 @@ class AuthService {
     await prefs.remove('email');
     await prefs.remove('accessToken');
   }
+
+  Future<void> saveDeepLinkToken(String token) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('deep_link_token', token);
+  }
+
+  Future<String?> getDeepLinkToken() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('deep_link_token');
+  }
+
+  Future<void> clearDeepLinkToken() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('deep_link_token');
+  }
 }

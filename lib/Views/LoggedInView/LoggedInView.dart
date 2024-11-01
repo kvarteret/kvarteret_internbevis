@@ -16,6 +16,8 @@ class LoggedInView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final userProvider = Provider.of<UserProvider>(context);
+    final screenHeight = MediaQuery.of(context).size.height;
+    final isSmallScreen = screenHeight < 600;
 
     return ErrorBoundary(
       child: Scaffold(
@@ -27,19 +29,20 @@ class LoggedInView extends StatelessWidget {
                   ? SafeArea(
                       child: Column(
                         children: [
-                          const Header(),
+                          const SizedBox(
+                            height: 56, // Fixed height for header
+                            child: Header(),
+                          ),
                           Expanded(
-                            flex: ResponsiveHelper.isMobile(context) ? 4 : 3,
+                            flex: isSmallScreen ? 30 : 35,
                             child: Center(
                               child: UserImage(
                                 userProvider.user!.bildeUrl ?? '',
-                                radius:
-                                    ResponsiveHelper.getImageRadius(context),
                               ),
                             ),
                           ),
                           Expanded(
-                            flex: 2,
+                            flex: isSmallScreen ? 25 : 25,
                             child: Center(
                               child: UserInfo(
                                 userProvider.user!.fornavn,
@@ -51,7 +54,7 @@ class LoggedInView extends StatelessWidget {
                             ),
                           ),
                           Expanded(
-                            flex: 4,
+                            flex: isSmallScreen ? 45 : 40,
                             child: BottomContainer(userProvider.user!),
                           ),
                         ],
