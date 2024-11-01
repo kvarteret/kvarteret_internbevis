@@ -4,6 +4,7 @@ import 'package:intern_bevis_kvarteret/Models/User.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/Components/OrgInfo.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/Components/SemesterBox.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/Components/ValidText.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class BottomContainer extends StatelessWidget {
   final User user;
@@ -25,13 +26,14 @@ class BottomContainer extends StatelessWidget {
           OrgInfo(user.highestTierGroup,
               user.aktiveVerv.isNotEmpty ? user.aktiveVerv.first.navn : ''),
           SemesterBox(
-            "Status",
-            user.aktiveVerv.isNotEmpty ? "Gyldig bevis" : "Ugyldig bevis",
-            user.aktiveVerv.isNotEmpty,
-            user.highestTier,
-            onTap: onSemesterBoxTap,
-          ),
-          ValidText("Gyldig til: ${FormatUtils.formatDate(user.gyldigTil)}"),
+              "Status",
+              user.aktiveVerv.isNotEmpty
+                  ? AppLocalizations.of(context)!.validProof
+                  : AppLocalizations.of(context)!.invalidProof,
+              user.aktiveVerv.isNotEmpty,
+              user.highestTier),
+          ValidText(AppLocalizations.of(context)!
+              .validUntil(FormatUtils.formatDate(user.gyldigTil))),
         ],
       ),
     );
