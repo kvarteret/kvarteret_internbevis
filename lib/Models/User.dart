@@ -1,5 +1,3 @@
-import '../Services/TierManager.dart';
-
 class User {
   int id;
   String fornavn;
@@ -11,6 +9,29 @@ class User {
   int pingvinPoengSum;
   List<InternKortVerv> aktiveVerv;
   String dagensOrd;
+
+  InternKortVerv? _highestTierVerv;
+  /**
+   * Sørger for at appen prioriterer interne verv før eksterne verv
+   */
+  final Map<int, int> _tierMapping = {
+    0: 0,
+    1: 1,
+    4: 2,
+    2: 3,
+    3: 4,
+  };
+
+  InternKortVerv? get _getHighestTierVerv {
+    if (_highestTierVerv == null && aktiveVerv.isNotEmpty) {
+      _highestTierVerv = aktiveVerv.reduce((a, b) {
+        int mappedTierA = _tierMapping[a.rabattTrinn] ?? 0;
+        int mappedTierB = _tierMapping[b.rabattTrinn] ?? 0;
+        return mappedTierA > mappedTierB ? a : b;
+      });
+    }
+    return _highestTierVerv;
+  }
 
   User({
     required this.id,
@@ -25,8 +46,20 @@ class User {
     required this.dagensOrd,
   });
 
-  int get highestTier => TierManager().getHighestTier(aktiveVerv);
-  String get highestTierGroup => TierManager().getHighestTierGroup(aktiveVerv);
+  int get highestTier {
+    if (aktiveVerv.isEmpty) return 0;
+    return _getHighestTierVerv?.rabattTrinn ?? 0;
+  }
+
+  String get highestTierGroup {
+    if (aktiveVerv.isEmpty) return '';
+    return _getHighestTierVerv?.gruppe ?? '';
+  }
+
+  String get highestTierName {
+    if (aktiveVerv.isEmpty) return '';
+    return _getHighestTierVerv?.navn ?? '';
+  }
 
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
@@ -65,11 +98,13 @@ class InternKortVerv {
   String navn;
   String gruppe;
   bool signertKontrakt;
+  int rabattTrinn;
 
   InternKortVerv({
     required this.navn,
     required this.gruppe,
     required this.signertKontrakt,
+    required this.rabattTrinn,
   });
 
   factory InternKortVerv.fromJson(Map<String, dynamic> json) {
@@ -77,6 +112,7 @@ class InternKortVerv {
       navn: json['navn'],
       gruppe: json['gruppe'],
       signertKontrakt: json['signertKontrakt'],
+      rabattTrinn: json['rabattTrinn'],
     );
   }
 
@@ -85,6 +121,7 @@ class InternKortVerv {
       'navn': navn,
       'gruppe': gruppe,
       'signertKontrakt': signertKontrakt,
+      'rabattTrinn': rabattTrinn,
     };
   }
 }

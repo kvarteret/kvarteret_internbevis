@@ -23,8 +23,7 @@ class BottomContainer extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          OrgInfo(user.highestTierGroup,
-              user.aktiveVerv.isNotEmpty ? user.aktiveVerv.first.navn : ''),
+          OrgInfo(user.highestTierGroup, user.highestTierName),
           SemesterBox(
             "Status",
             user.aktiveVerv.isNotEmpty

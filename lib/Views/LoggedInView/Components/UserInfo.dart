@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intern_bevis_kvarteret/DateUtils.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class UserInfo extends StatelessWidget {
   final String fornavn;
@@ -44,7 +45,7 @@ class UserInfo extends StatelessWidget {
           ),
           SizedBox(height: isSmallScreen ? 5 : 10),
           Text(
-            "Pingvin Poeng: $pingvinPoengSum",
+            "${AppLocalizations.of(context)!.pingvinPoints}: $pingvinPoengSum",
             textAlign: TextAlign.center,
             style: TextStyle(
               fontWeight: FontWeight.bold,
@@ -53,7 +54,7 @@ class UserInfo extends StatelessWidget {
           ),
           SizedBox(height: isSmallScreen ? 5 : 10),
           Text(
-            "Dagens ord: $dagensOrd",
+            "${AppLocalizations.of(context)!.wordOfTheDay}: $dagensOrd",
             textAlign: TextAlign.center,
             style: TextStyle(
               fontStyle: FontStyle.italic,
