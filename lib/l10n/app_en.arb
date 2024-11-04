@@ -24,5 +24,7 @@
     "norwegian": "Norwegian",
     "english": "English",
     "settings": "Settings",
-    "couldNotFetchData": "Could not fetch data. Please try again."
+    "couldNotFetchData": "Could not fetch data. Please try again.",
+    "pingvinPoints": "Penguin Points",
+    "wordOfTheDay": "Word of the day"
 }

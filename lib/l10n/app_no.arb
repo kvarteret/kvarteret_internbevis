@@ -24,5 +24,7 @@
     "norwegian": "Norsk",
     "english": "English",
     "settings": "Innstillinger",
-    "couldNotFetchData": "Kunne ikke hente inn data. Prøv igjen."
+    "couldNotFetchData": "Kunne ikke hente inn data. Prøv igjen.",
+    "pingvinPoints": "Pingvin Poeng",
+    "wordOfTheDay": "Dagens ord"
 }
