@@ -7,16 +7,27 @@ class OrgInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Text(
             org,
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
           ),
-          Text(stilling,
-              style: TextStyle(
-                  fontSize: 20, color: Colors.black.withOpacity(0.7))),
+          Text(
+            stilling,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 20,
+              color: Colors.black.withOpacity(0.7),
+            ),
+          ),
         ],
       ),
     );

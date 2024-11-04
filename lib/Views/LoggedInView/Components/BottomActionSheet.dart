@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:intern_bevis_kvarteret/Services/auth_service.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intern_bevis_kvarteret/Views/LanguageSelector.dart';
 
 class BottomActionSheet extends StatelessWidget {
   const BottomActionSheet({super.key});
@@ -15,24 +17,51 @@ class BottomActionSheet extends StatelessWidget {
   Widget _buildAdaptiveActionSheet(BuildContext context) {
     final actions = [
       {
-        'title': 'Personvern',
-        'icon': Icons.person,
+        'title': AppLocalizations.of(context)!.privacy,
+        'icon': Icons.privacy_tip,
+        'onPressed': () => Navigator.pushNamed(context, '/privacy'),
         'isDestructive': false,
-        'onPressed': () {
-          Navigator.pop(context);
-          Navigator.pushNamed(context, '/privacy');
-        },
       },
       {
-        'title': 'Logout',
+        'title': AppLocalizations.of(context)!.language,
+        'icon': Icons.language,
+        'onPressed': () => showDialog(
+              context: context,
+              builder: (context) => Dialog(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Text(
+                        AppLocalizations.of(context)!.language,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    const Divider(height: 1),
+                    const LanguageSelector(),
+                  ],
+                ),
+              ),
+            ),
+        'isDestructive': false,
+      },
+      {
+        'title': AppLocalizations.of(context)!.logout,
         'icon': Icons.logout,
-        'isDestructive': true,
         'onPressed': () async {
-          Navigator.pop(context);
-          AuthService authService = AuthService();
-          await authService.clearCredentials();
-          Navigator.of(context).pushReplacementNamed('/login');
+          await AuthService().clearCredentials();
+          if (context.mounted) {
+            Navigator.of(context).pushReplacementNamed('/login');
+          }
         },
+        'isDestructive': true,
       },
     ];
 
@@ -44,7 +73,7 @@ class BottomActionSheet extends StatelessWidget {
             isDestructiveAction: action['isDestructive'] as bool,
             child: DefaultTextStyle(
               style: TextStyle(
-                color: action['title'] == 'Personvern'
+                color: action['title'] == AppLocalizations.of(context)!.privacy
                     ? Theme.of(context).colorScheme.tertiary
                     : Colors.black,
               ),

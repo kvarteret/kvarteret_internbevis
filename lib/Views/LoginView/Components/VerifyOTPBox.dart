@@ -3,6 +3,7 @@ import 'package:intern_bevis_kvarteret/Views/LoginView/Components/CustomButton.d
 import 'package:intern_bevis_kvarteret/Views/LoginView/Components/CustomTextField.dart';
 import 'package:intern_bevis_kvarteret/services/auth_service.dart';
 import 'package:intern_bevis_kvarteret/services/deep_link_service.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class VerifyOTPBox extends StatefulWidget {
   final String email;
@@ -47,10 +48,10 @@ class _VerifyOTPBoxState extends State<VerifyOTPBox> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Column(
+              Column(
                 children: [
                   Text(
-                    "Bekreft epost",
+                    AppLocalizations.of(context)!.verifyEmail,
                     style: TextStyle(fontSize: 25, fontWeight: FontWeight.w500),
                   ),
                   SizedBox(height: 10),
@@ -61,34 +62,36 @@ class _VerifyOTPBoxState extends State<VerifyOTPBox> {
                     endIndent: 20,
                   ),
                   SizedBox(height: 10),
-                  Text("Skriv inn koden du mottok på epost"),
+                  Text(AppLocalizations.of(context)!.enterCodeFromEmail),
                 ],
               ),
               SizedBox(height: 40),
               CustomTextField(
                 icon: const Icon(Icons.lock),
-                hintText: "Kode fra epost",
+                hintText: AppLocalizations.of(context)!.codeFromEmail,
                 controller: oTPController,
                 validator: (value) {
                   if ((value == null || value.isEmpty) &&
                       attemptedVerification) {
-                    return "Vennligst skriv inn engangskoden";
+                    return AppLocalizations.of(context)!.pleaseEnterCode;
                   }
                   return otpErrorText;
                 },
               ),
               SizedBox(height: 40),
-              CustomButton(onPressed: handleVerifyOTP, text: "Bekreft"),
+              CustomButton(
+                  onPressed: handleVerifyOTP,
+                  text: AppLocalizations.of(context)!.confirm),
               SizedBox(height: 20),
               CustomButton(
                 onPressed: handleSendOTP,
-                text: "Send ny kode",
+                text: AppLocalizations.of(context)!.sendNewCode,
                 secondary: true,
               ),
               SizedBox(height: 20),
               CustomButton(
                 onPressed: () => widget.onOTPSent(false, ""),
-                text: "Tilbake",
+                text: AppLocalizations.of(context)!.back,
                 secondary: true,
               ),
             ],
@@ -112,7 +115,7 @@ class _VerifyOTPBoxState extends State<VerifyOTPBox> {
           widget.onOTPSent(true, oTPController.text);
         } else {
           setState(() {
-            otpErrorText = "Failed to fetch user data. Please try again.";
+            otpErrorText = AppLocalizations.of(context)!.couldNotFetchData;
           });
         }
       } catch (error) {
@@ -132,13 +135,12 @@ class _VerifyOTPBoxState extends State<VerifyOTPBox> {
     bool success = await _authService.requestAccessToken(widget.email);
     if (success) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Ny kode er sendt til din e-post.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.newCodeSent)),
       );
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-            content: Text('Kunne ikke sende ny kode. Vennligst prøv igjen.')),
-      );
+      setState(() {
+        otpErrorText = AppLocalizations.of(context)!.couldNotSendCode;
+      });
     }
   }
 }

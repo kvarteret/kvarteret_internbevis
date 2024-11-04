@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:intern_bevis_kvarteret/Utils/error_boundry.dart';
+import 'package:intern_bevis_kvarteret/Views/LanguageSelector.dart';
 import 'package:intern_bevis_kvarteret/Views/LoginView/Components/LoginBox.dart';
 import 'package:intern_bevis_kvarteret/Views/LoginView/Components/VerifyOTPBox.dart';
 import 'package:intern_bevis_kvarteret/services/auth_service.dart';
+import 'package:intern_bevis_kvarteret/utils/responsive_helper.dart';
 import 'package:provider/provider.dart';
 import '../../Providers/UserProvider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
@@ -33,75 +37,113 @@ class _LoginViewState extends State<LoginView> {
 
   @override
   Widget build(BuildContext context) {
-    // Calculate alignment based on keyboard visibility
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
-    final alignmentY = bottomInset > 0
-        ? -0.2
-        : 0.0; // Slight shift up when keyboard is visible
+    final alignmentY = bottomInset > 0 ? -0.2 : 0.0;
 
-    return Scaffold(
-      resizeToAvoidBottomInset: true,
-      body: Stack(
-        children: [
-          Container(
-            height: double.infinity,
-            decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage("images/bg-image.png"),
-                fit: BoxFit.cover,
+    return ErrorBoundary(
+      child: Scaffold(
+        resizeToAvoidBottomInset: true,
+        body: Stack(
+          children: [
+            Container(
+              height: double.infinity,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage("assets/images/bg-image.png"),
+                  fit: ResponsiveHelper.isMobile(context)
+                      ? BoxFit.cover
+                      : BoxFit.contain,
+                ),
               ),
             ),
-          ),
-          !sentOTP
-              ? AnimatedAlign(
-                  alignment: Alignment(0, alignmentY),
-                  duration: Duration(milliseconds: 100),
-                  child: SingleChildScrollView(
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                        bottom: bottomInset > 0 ? bottomInset + 20 : 0,
-                      ),
-                      child: LoginBox(
-                        onOTPSent: (bool sentOTP, String email) async {
-                          FocusScope.of(context).unfocus();
-                          setState(() {
-                            this.sentOTP = sentOTP;
-                            this.email = email;
-                          });
-                        },
-                      ),
+            Positioned(
+              top: MediaQuery.of(context).padding.top + 8,
+              right: 8,
+              child: IconButton(
+                icon: const Icon(
+                  Icons.language,
+                  color: Colors.white,
+                  size: 28,
+                ),
+                onPressed: () => showDialog(
+                  context: context,
+                  builder: (context) => Dialog(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Text(
+                            AppLocalizations.of(context)!.language,
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        const Divider(height: 1),
+                        const LanguageSelector(),
+                      ],
                     ),
                   ),
-                )
-              : AnimatedAlign(
-                  alignment: Alignment(0, alignmentY),
-                  duration: Duration(milliseconds: 100),
-                  child: SingleChildScrollView(
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                        bottom: bottomInset > 0 ? bottomInset + 20 : 0,
-                      ),
-                      child: VerifyOTPBox(
-                        email: email,
-                        onOTPSent: (bool verified, String accessToken) async {
-                          if (verified) {
+                ),
+              ),
+            ),
+            !sentOTP
+                ? AnimatedAlign(
+                    alignment: Alignment(0, alignmentY),
+                    duration: Duration(milliseconds: 100),
+                    child: SingleChildScrollView(
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          bottom: bottomInset > 0 ? bottomInset + 20 : 0,
+                        ),
+                        child: LoginBox(
+                          onOTPSent: (bool sentOTP, String email) async {
                             FocusScope.of(context).unfocus();
-                            await _authService.saveAccessToken(
-                                email, accessToken);
-                            _handleSuccessfulLogin(email, accessToken);
-                          } else {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                  content: Text(
-                                      'Invalid access token. Please try again.')),
-                            );
-                          }
-                        },
+                            setState(() {
+                              this.sentOTP = sentOTP;
+                              this.email = email;
+                            });
+                          },
+                        ),
                       ),
                     ),
-                  ),
-                )
-        ],
+                  )
+                : AnimatedAlign(
+                    alignment: Alignment(0, alignmentY),
+                    duration: Duration(milliseconds: 100),
+                    child: SingleChildScrollView(
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          bottom: bottomInset > 0 ? bottomInset + 20 : 0,
+                        ),
+                        child: VerifyOTPBox(
+                          email: email,
+                          onOTPSent: (bool verified, String accessToken) async {
+                            if (verified) {
+                              FocusScope.of(context).unfocus();
+                              await _authService.saveAccessToken(
+                                  email, accessToken);
+                              _handleSuccessfulLogin(email, accessToken);
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                    content: Text(
+                                        'Invalid access token. Please try again.')),
+                              );
+                            }
+                          },
+                        ),
+                      ),
+                    ),
+                  )
+          ],
+        ),
       ),
     );
   }

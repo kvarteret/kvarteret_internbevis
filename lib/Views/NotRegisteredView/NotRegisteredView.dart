@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intern_bevis_kvarteret/Providers/UserProvider.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class NotRegisteredView extends StatelessWidget {
   const NotRegisteredView({Key? key}) : super(key: key);
@@ -13,13 +14,13 @@ class NotRegisteredView extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text('You are not registered.'),
+          Text(AppLocalizations.of(context)!.notRegistered),
           ElevatedButton(
             onPressed: () async {
               await userProvider.logout();
               Navigator.of(context).pushReplacementNamed('/login');
             },
-            child: const Text('Log out'),
+            child: Text(AppLocalizations.of(context)!.logout),
           ),
         ],
       ),

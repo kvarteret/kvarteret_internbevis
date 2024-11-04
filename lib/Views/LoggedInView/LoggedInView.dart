@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intern_bevis_kvarteret/Utils/error_boundry.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/Components/BottomContainer.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/Components/UserImage.dart';
 import 'package:intern_bevis_kvarteret/theme.dart';
@@ -8,49 +9,82 @@ import '../NotRegisteredView/NotRegisteredView.dart';
 import 'Components/Header.dart';
 import 'Components/UserInfo.dart';
 
-class LoggedInView extends StatelessWidget {
+class LoggedInView extends StatefulWidget {
   const LoggedInView({Key? key}) : super(key: key);
+
+  @override
+  State<LoggedInView> createState() => _LoggedInViewState();
+}
+
+class _LoggedInViewState extends State<LoggedInView> {
+  bool _animate = false;
+
+  void _triggerAnimation() {
+    setState(() {
+      _animate = true;
+    });
+    Future.delayed(const Duration(milliseconds: 1500), () {
+      if (mounted) {
+        setState(() {
+          _animate = false;
+        });
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final userProvider = Provider.of<UserProvider>(context);
+    final screenHeight = MediaQuery.of(context).size.height;
+    final isSmallScreen = screenHeight < 600;
 
-    return Scaffold(
-      body: Container(
-        color: AppTheme.theme.colorScheme.primary,
-        child: userProvider.isLoading
-            ? const Center(child: CircularProgressIndicator())
-            : userProvider.user != null
-                ? SafeArea(
-                    child: Column(
-                      children: [
-                        const Header(),
-                        Expanded(
-                          flex: 4,
-                          child: Center(
-                            child: UserImage(userProvider.user!.bildeUrl ?? ''),
+    return ErrorBoundary(
+      child: Scaffold(
+        body: Container(
+          color: AppTheme.theme.colorScheme.primary,
+          child: userProvider.isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : userProvider.user != null
+                  ? SafeArea(
+                      child: Column(
+                        children: [
+                          const SizedBox(
+                            height: 56,
+                            child: Header(),
                           ),
-                        ),
-                        Expanded(
-                          flex: 2,
-                          child: Center(
-                            child: UserInfo(
-                              userProvider.user!.fornavn,
-                              userProvider.user!.etternavn,
-                              userProvider.user!.fodselsdato,
-                              userProvider.user!.pingvinPoengSum,
-                              userProvider.user!.dagensOrd,
+                          Expanded(
+                            flex: isSmallScreen ? 30 : 35,
+                            child: Center(
+                              child: UserImage(
+                                userProvider.user!.bildeUrl ?? '',
+                                animate: _animate,
+                              ),
                             ),
                           ),
-                        ),
-                        Expanded(
-                          flex: 4,
-                          child: BottomContainer(userProvider.user!),
-                        ),
-                      ],
-                    ),
-                  )
-                : const NotRegisteredView(),
+                          Expanded(
+                            flex: isSmallScreen ? 25 : 25,
+                            child: Center(
+                              child: UserInfo(
+                                userProvider.user!.fornavn,
+                                userProvider.user!.etternavn,
+                                userProvider.user!.fodselsdato,
+                                userProvider.user!.pingvinPoengSum,
+                                userProvider.user!.dagensOrd,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            flex: isSmallScreen ? 45 : 40,
+                            child: BottomContainer(
+                              userProvider.user!,
+                              onSemesterBoxTap: _triggerAnimation,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  : const NotRegisteredView(),
+        ),
       ),
     );
   }

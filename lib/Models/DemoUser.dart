@@ -12,7 +12,7 @@ class Demouser {
       pingvinPoengSum: 42,
       aktiveVerv: [],
       dagensOrd: "Velkommen til demo-modus!",
-      bildeUrl: "images/launch.png",
+      bildeUrl: "assets/images/launch.png",
     );
   }
 }
