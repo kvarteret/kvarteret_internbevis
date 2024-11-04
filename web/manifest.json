@@ -1,35 +1,28 @@
 {
-    "name": "kvarteret_internbevis",
-    "short_name": "kvarteret_internbevis",
-    "start_url": ".",
-    "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "Aplikkasjon for Kvarterets Internbevis",
-    "orientation": "portrait-primary",
-    "prefer_related_applications": false,
-    "icons": [
-        {
-            "src": "icons/Icon-192.png",
-            "sizes": "192x192",
-            "type": "image/png"
-        },
-        {
-            "src": "icons/Icon-512.png",
-            "sizes": "512x512",
-            "type": "image/png"
-        },
-        {
-            "src": "icons/Icon-maskable-192.png",
-            "sizes": "192x192",
-            "type": "image/png",
-            "purpose": "maskable"
-        },
-        {
-            "src": "icons/Icon-maskable-512.png",
-            "sizes": "512x512",
-            "type": "image/png",
-            "purpose": "maskable"
-        }
-    ]
+  "theme_color": "#8936FF",
+  "background_color": "#2EC6FE",
+  "icons": [
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/icon512_maskable.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon512_rounded.png",
+      "type": "image/png"
+    }
+  ],
+  "orientation": "portrait-primary",
+  "display": "standalone",
+  "dir": "auto",
+  "lang": "no-NB",
+  "name": "Kvarteret Internbevis",
+  "short_name": "Internbevis",
+  "description": "Kvarteret Internbevis",
+  "start_url": "https://internbevis.kvarteret.no",
+  "scope": "https://internbevis.kvarteret.no",
+  "id": "https://internbevis.kvarteret.no"
 }
