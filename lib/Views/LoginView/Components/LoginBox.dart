@@ -5,6 +5,7 @@ import 'package:intern_bevis_kvarteret/Views/LoginView/Components/CustomButton.d
 import 'package:intern_bevis_kvarteret/Views/LoginView/Components/CustomTextField.dart';
 import 'package:provider/provider.dart';
 import 'package:intern_bevis_kvarteret/Models/DemoUser.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class LoginBox extends StatefulWidget {
   final Function(bool, String) onOTPSent;
@@ -45,13 +46,13 @@ class _LoginBoxState extends State<LoginBox> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                "Logg inn",
+                AppLocalizations.of(context)!.login,
                 style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 24),
               CustomTextField(
                 icon: const Icon(Icons.mail),
-                hintText: "eksempel@mail.no",
+                hintText: AppLocalizations.of(context)!.emailHint,
                 controller: emailController,
                 validator: (value) => emailErrorText,
               ),
@@ -62,12 +63,12 @@ class _LoginBoxState extends State<LoginBox> {
                       children: [
                         CustomButton(
                           onPressed: sendOTP,
-                          text: "Logg inn",
+                          text: AppLocalizations.of(context)!.login,
                         ),
                         SizedBox(height: 12),
                         CustomButton(
                           onPressed: () => handleDemoLogin(),
-                          text: "Prøv demo",
+                          text: AppLocalizations.of(context)!.tryDemo,
                           secondary: true,
                         ),
                       ],
@@ -76,7 +77,7 @@ class _LoginBoxState extends State<LoginBox> {
               TextButton(
                 onPressed: () => Navigator.pushNamed(context, '/privacy'),
                 child: Text(
-                  "Ved å logge inn godtar du våre vilkår og personvernerklæring.",
+                  AppLocalizations.of(context)!.privacyPolicyConsent,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12,

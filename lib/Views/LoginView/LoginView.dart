@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:intern_bevis_kvarteret/Utils/error_boundry.dart';
+import 'package:intern_bevis_kvarteret/Views/LanguageSelector.dart';
 import 'package:intern_bevis_kvarteret/Views/LoginView/Components/LoginBox.dart';
 import 'package:intern_bevis_kvarteret/Views/LoginView/Components/VerifyOTPBox.dart';
 import 'package:intern_bevis_kvarteret/services/auth_service.dart';
 import 'package:intern_bevis_kvarteret/utils/responsive_helper.dart';
 import 'package:provider/provider.dart';
 import '../../Providers/UserProvider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
@@ -48,10 +50,46 @@ class _LoginViewState extends State<LoginView> {
               width: double.infinity,
               decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage("images/bg-image.png"),
+                  image: AssetImage("assets/images/bg-image.png"),
                   fit: ResponsiveHelper.isMobile(context)
                       ? BoxFit.cover
                       : BoxFit.contain,
+                ),
+              ),
+            ),
+            Positioned(
+              top: MediaQuery.of(context).padding.top + 8,
+              right: 8,
+              child: IconButton(
+                icon: const Icon(
+                  Icons.language,
+                  color: Colors.white,
+                  size: 28,
+                ),
+                onPressed: () => showDialog(
+                  context: context,
+                  builder: (context) => Dialog(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Text(
+                            AppLocalizations.of(context)!.language,
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        const Divider(height: 1),
+                        const LanguageSelector(),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
