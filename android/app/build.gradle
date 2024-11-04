@@ -55,6 +55,10 @@ android {
         targetSdkVersion flutter.targetSdkVersion
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
+        manifestPlaceholders += [
+            hostName: "internbevis.kvarteret.no",
+            defaultUrl: "https://internbevis.kvarteret.no"
+        ]
     }
     signingConfigs {
         release {
@@ -69,6 +73,16 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig signingConfigs.release
+            manifestPlaceholders += [
+                hostName: "internbevis.kvarteret.no",
+                defaultUrl: "https://internbevis.kvarteret.no"
+            ]
+        }
+        debug {
+            manifestPlaceholders += [
+                hostName: "internbevis.kvarteret.no",
+                defaultUrl: "https://internbevis.kvarteret.no"
+            ]
         }
     }
 }

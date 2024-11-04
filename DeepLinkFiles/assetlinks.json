@@ -2,9 +2,9 @@
     {
       "relation": ["delegate_permission/common.handle_all_urls"],
       "target": {
-        "namespace": "com.kvarteret.internbevis.intern_bevis_kvarteret",
+        "namespace": "android_app",
         "package_name": "com.kvarteret.internbevis.intern_bevis_kvarteret",
-        "sha256_cert_fingerprints": ["8A:C3:AA:32:C1:F2:D6:78:86:DA:AB:4E:E0:9A:77:AA:74:15:5C:8C:A3:31:A1:0E:27:A4:60:21:C9:51:BA:09"]
+        "sha256_cert_fingerprints": ["8A:C3:AA:32:C1:F2:D6:78:86:DA:AB:4E:E0:9A:77:AA:74:15:5C:8C:A3:31:A1:0E:27:A4:60:21:C9:51:BA:09", "27:83:DD:9A:AF:05:90:70:9C:B2:24:33:6C:B5:3D:BB:F4:DE:4E:FA:21:29:FA:A7:D5:59:28:EE:D4:5E:F5:F2"]
       }
     }
   ]  
