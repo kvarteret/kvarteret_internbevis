@@ -13,11 +13,16 @@ class User {
   InternKortVerv? _highestTierVerv;
   /**
    * Sørger for at appen prioriterer interne verv før eksterne verv
+   * 4 levels of discount for the different groups
+   * 3 -> Internal groups in Kvarteret. Ex: Vakt, PR-Etaten, Kraftetaten
+   * 2 -> BORG-medlemmer. Ex: Studentkoret Blandede Akademikere, Arme Riddere, Sirenene
+   * 1 -> Student discount
+   * 4 -> External groups with discount. Ex: friByte, BSTV, SRIB
    */
-  final Map<int, int> _tierMapping = {
-    0: 0,
+  final Map<int?, int> _tierMapping = {
+    null: 0,
     1: 1,
-    4: 2,
+    0: 2,
     2: 3,
     3: 4,
   };
@@ -98,7 +103,7 @@ class InternKortVerv {
   String navn;
   String gruppe;
   bool signertKontrakt;
-  int rabattTrinn;
+  int? rabattTrinn;
 
   InternKortVerv({
     required this.navn,
