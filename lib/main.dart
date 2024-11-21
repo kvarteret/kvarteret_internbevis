@@ -5,7 +5,7 @@ import 'package:intern_bevis_kvarteret/Providers/LanguageProvider.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/LoggedInView.dart';
 import 'package:intern_bevis_kvarteret/Views/LoginView/LoginView.dart';
 import 'package:intern_bevis_kvarteret/Views/PrivacyPolicyView.dart';
-import 'package:intern_bevis_kvarteret/services/auth_service.dart';
+import 'package:intern_bevis_kvarteret/Services/auth_service.dart';
 import 'package:intern_bevis_kvarteret/theme.dart';
 import 'package:provider/provider.dart';
 import 'Providers/UserProvider.dart';

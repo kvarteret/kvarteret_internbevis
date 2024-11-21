@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:intern_bevis_kvarteret/Utils/UserImageAnimationManager.dart';
-import 'package:intern_bevis_kvarteret/utils/responsive_helper.dart';
+import 'package:intern_bevis_kvarteret/Utils/responsive_helper.dart';
 
 class UserImage extends StatefulWidget {
   final String bildeUrl;

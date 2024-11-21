@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:intern_bevis_kvarteret/Models/User.dart';
-import '../services/auth_service.dart';
+import '../Services/auth_service.dart';
 
 class UserProvider with ChangeNotifier {
   User? _user;

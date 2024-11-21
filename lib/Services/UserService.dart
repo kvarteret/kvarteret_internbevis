@@ -1,4 +1,4 @@
-import 'package:intern_bevis_kvarteret/services/auth_service.dart';
+import 'package:intern_bevis_kvarteret/Services/auth_service.dart';
 
 import '../Models/User.dart';
 

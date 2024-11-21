@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intern_bevis_kvarteret/theme.dart';
-import 'package:intern_bevis_kvarteret/utils/responsive_helper.dart';
+import 'package:intern_bevis_kvarteret/Utils/responsive_helper.dart';
 
 class SemesterBox extends StatelessWidget {
   final String status;
