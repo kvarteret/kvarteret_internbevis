@@ -78,6 +78,7 @@ class _LoginBoxState extends State<LoginBox> {
               SizedBox(height: 16),
 
               new Row(
+                mainAxisAlignment: MainAxisAlignment.center, 
                 children: [
                   /* Checkbox for privacy policy */
                   Checkbox(
