@@ -62,6 +62,7 @@ class _LoginBoxState extends State<LoginBox> {
                   ? CircularProgressIndicator()
                   : Column(
                       children: [
+                        /* Login button */
                         CustomButton(
                           onPressed: sendOTP,
                           text: AppLocalizations.of(context)!.login,
@@ -76,9 +77,9 @@ class _LoginBoxState extends State<LoginBox> {
                     ),
               SizedBox(height: 16),
 
-
               new Row(
                 children: [
+                  /* Checkbox for privacy policy */
                   Checkbox(
                     value: privacyPolicyChecked,
                     onChanged: (bool? newValue) {
@@ -87,13 +88,15 @@ class _LoginBoxState extends State<LoginBox> {
                       });
                     },
                   ),
+                  /* Link to privacy policy */
                   TextButton(
                     onPressed: () => Navigator.pushNamed(context, '/privacy'),
                     child: Text(
+                      /* Content of text button */
                       AppLocalizations.of(context)!.privacyPolicyConsent,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 15,
                         color: Theme.of(context).colorScheme.tertiary,
                         decoration: TextDecoration.underline,
                       ),
@@ -101,28 +104,6 @@ class _LoginBoxState extends State<LoginBox> {
                   ), 
                 ]
               )
-              /* checkbox for privacy policy */
-/*               Checkbox(
-                value: privacyPolicyChecked,
-                onChanged: (bool? newValue) {
-                  setState(() {
-                    privacyPolicyChecked = newValue;
-                  });
-                },
-              ),
-              /* link to privacy policy */
-              TextButton(
-                onPressed: () => Navigator.pushNamed(context, '/privacy'),
-                child: Text(
-                  AppLocalizations.of(context)!.privacyPolicyConsent,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Theme.of(context).colorScheme.tertiary,
-                    decoration: TextDecoration.underline,
-                  ),
-                ),
-              ), */
             ],
           ),
         ),
@@ -135,42 +116,61 @@ class _LoginBoxState extends State<LoginBox> {
       emailErrorText = null;
     });
 
-    if (_formKey.currentState!.validate()) {
-      setState(() {
-        sendingOTP = true;
-      });
+    /* Check if privacy policy is accepted */
+    if (privacyPolicyChecked == false) {
+      showDialog(context: context, builder: (_) =>
+      /* Alert box that pops up if privacy policy is not accepted */
+      AlertDialog(
+        title: const Text("Du må godta bruksvilkårene og personvernerklæringen før du kan logge inn."),
+        actions: <Widget>[
+          TextButton(
+            child: const Text("OK"),
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+          )
+        ],
+      ));
+    } else {
+      /* Logic for sending a request for an access token */
 
-      try {
-        // Check for deep link token first
-        final deepLinkToken = await _authService.getDeepLinkToken();
+      if (_formKey.currentState!.validate()) {
+        setState(() {
+          sendingOTP = true;
+        });
 
-        if (deepLinkToken != null) {
-          // If we have a deep link token, use it directly
-          final user = await _authService.getInternkortInformation(
-            emailController.text,
-            deepLinkToken,
-          );
+        try {
+          // Check for deep link token first
+          final deepLinkToken = await _authService.getDeepLinkToken();
 
-          if (user != null) {
-            await _authService.saveAccessToken(
-                emailController.text, deepLinkToken);
-            await _authService.clearDeepLinkToken();
-            widget.onOTPSent(true, emailController.text);
-            return;
+          if (deepLinkToken != null) {
+            // If we have a deep link token, use it directly
+            final user = await _authService.getInternkortInformation(
+              emailController.text,
+              deepLinkToken,
+            );
+
+            if (user != null) {
+              await _authService.saveAccessToken(
+                  emailController.text, deepLinkToken);
+              await _authService.clearDeepLinkToken();
+              widget.onOTPSent(true, emailController.text);
+              return;
+            }
           }
-        }
 
-        // If no deep link token or it's invalid, proceed with normal flow
-        await _authService.requestAccessToken(emailController.text);
-        widget.onOTPSent(true, emailController.text);
-      } catch (e) {
-        setState(() {
-          emailErrorText = e.toString();
-        });
-      } finally {
-        setState(() {
-          sendingOTP = false;
-        });
+          // If no deep link token or it's invalid, proceed with normal flow
+          await _authService.requestAccessToken(emailController.text);
+          widget.onOTPSent(true, emailController.text);
+        } catch (e) {
+          setState(() {
+            emailErrorText = e.toString();
+          });
+        } finally {
+          setState(() {
+            sendingOTP = false;
+          });
+        }
       }
     }
   }
