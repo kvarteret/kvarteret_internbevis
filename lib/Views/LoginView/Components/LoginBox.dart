@@ -88,20 +88,25 @@ class _LoginBoxState extends State<LoginBox> {
                       });
                     },
                   ),
-                  /* Link to privacy policy */
-                  TextButton(
-                    onPressed: () => Navigator.pushNamed(context, '/privacy'),
-                    child: Text(
-                      /* Content of text button */
-                      AppLocalizations.of(context)!.privacyPolicyConsent,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 15,
-                        color: Theme.of(context).colorScheme.tertiary,
-                        decoration: TextDecoration.underline,
+
+                  SizedBox(
+                    width: 250,
+                    /* Link to privacy policy */
+                    child: TextButton(
+                      /* Trigger function */
+                      onPressed: () => Navigator.pushNamed(context, '/privacy'),
+                      child: Text(
+                        /* Content of text button */
+                        AppLocalizations.of(context)!.privacyPolicyConsent,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 15,
+                          color: Theme.of(context).colorScheme.tertiary,
+                          decoration: TextDecoration.underline,
+                        ),
                       ),
-                    ),
-                  ), 
+                    )
+                  ) 
                 ]
               )
             ],
@@ -119,9 +124,9 @@ class _LoginBoxState extends State<LoginBox> {
     /* Check if privacy policy is accepted */
     if (privacyPolicyChecked == false) {
       showDialog(context: context, builder: (_) =>
+
       /* Alert box that pops up if privacy policy is not accepted */
       AlertDialog(
-        
         title: const Text("Du må godta bruksvilkårene og personvernerklæringen før du kan logge inn."),
         actions: <Widget>[
           CustomButton(
