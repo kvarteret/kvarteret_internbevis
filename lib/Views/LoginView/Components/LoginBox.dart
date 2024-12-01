@@ -128,7 +128,7 @@ class _LoginBoxState extends State<LoginBox> {
 
       /* Alert box that pops up if privacy policy is not accepted */
       AlertDialog(
-        title: const Text("Du må godta bruksvilkårene og personvernerklæringen før du kan logge inn."),
+        title: Text(AppLocalizations.of(context)!.privacyPolicyConsentAlert),
         actions: <Widget>[
           CustomButton(
             onPressed: (){
