@@ -121,13 +121,14 @@ class _LoginBoxState extends State<LoginBox> {
       showDialog(context: context, builder: (_) =>
       /* Alert box that pops up if privacy policy is not accepted */
       AlertDialog(
+        
         title: const Text("Du må godta bruksvilkårene og personvernerklæringen før du kan logge inn."),
         actions: <Widget>[
-          TextButton(
-            child: const Text("OK"),
-            onPressed: () {
+          CustomButton(
+            onPressed: (){
               Navigator.of(context).pop();
-            },
+            }, 
+            text: "OK"
           )
         ],
       ));
