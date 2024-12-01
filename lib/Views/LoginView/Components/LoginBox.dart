@@ -22,6 +22,7 @@ class _LoginBoxState extends State<LoginBox> {
   final AuthService _authService = AuthService();
   String? emailErrorText;
   bool sendingOTP = false;
+  bool? privacyPolicyChecked = false;
 
   @override
   Widget build(BuildContext context) {
@@ -74,6 +75,42 @@ class _LoginBoxState extends State<LoginBox> {
                       ],
                     ),
               SizedBox(height: 16),
+
+
+              new Row(
+                children: [
+                  Checkbox(
+                    value: privacyPolicyChecked,
+                    onChanged: (bool? newValue) {
+                      setState(() {
+                        privacyPolicyChecked = newValue;
+                      });
+                    },
+                  ),
+                  TextButton(
+                    onPressed: () => Navigator.pushNamed(context, '/privacy'),
+                    child: Text(
+                      AppLocalizations.of(context)!.privacyPolicyConsent,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Theme.of(context).colorScheme.tertiary,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ), 
+                ]
+              )
+              /* checkbox for privacy policy */
+/*               Checkbox(
+                value: privacyPolicyChecked,
+                onChanged: (bool? newValue) {
+                  setState(() {
+                    privacyPolicyChecked = newValue;
+                  });
+                },
+              ),
+              /* link to privacy policy */
               TextButton(
                 onPressed: () => Navigator.pushNamed(context, '/privacy'),
                 child: Text(
@@ -85,7 +122,7 @@ class _LoginBoxState extends State<LoginBox> {
                     decoration: TextDecoration.underline,
                   ),
                 ),
-              ),
+              ), */
             ],
           ),
         ),

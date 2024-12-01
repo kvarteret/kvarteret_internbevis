@@ -93,5 +93,5 @@ I Additional run args, skriv inn:
 
 #### I VS Code
 
-1. Åpne terminal og kjør `flutter run -d web-host --web-port=3000`
+1. Åpne terminal og kjør `flutter run -d web-server --web-port=3000`
 2. En browser vil nå åpne seg med appen
