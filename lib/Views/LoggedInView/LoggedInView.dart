@@ -41,7 +41,7 @@ class _LoggedInViewState extends State<LoggedInView> {
     return ErrorBoundary(
       child: Scaffold(
         body: Container(
-          color: AppTheme.theme.colorScheme.primary,
+          color: AppTheme.theme.scaffoldBackgroundColor,
           child: userProvider.isLoading
               ? const Center(child: CircularProgressIndicator())
               : userProvider.user != null
@@ -54,7 +54,7 @@ class _LoggedInViewState extends State<LoggedInView> {
                           ),
                           Expanded(
                             flex: isSmallScreen ? 30 : 35,
-                            child: Center(
+                            child: Container(
                               child: UserImage(
                                 userProvider.user!.bildeUrl ?? '',
                                 animate: _animate,
@@ -63,7 +63,7 @@ class _LoggedInViewState extends State<LoggedInView> {
                           ),
                           Expanded(
                             flex: isSmallScreen ? 25 : 25,
-                            child: Center(
+                            child: Container(
                               child: UserInfo(
                                 userProvider.user!.fornavn,
                                 userProvider.user!.etternavn,

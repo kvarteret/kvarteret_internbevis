@@ -30,7 +30,7 @@ class _LoginBoxState extends State<LoginBox> {
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(10),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.1),
@@ -75,22 +75,18 @@ class _LoginBoxState extends State<LoginBox> {
                         ),
                       ],
                     ),
-              SizedBox(height: 16),
-
-              new Row(
-                mainAxisAlignment: MainAxisAlignment.center, 
-                children: [
-                  /* Checkbox for privacy policy */
-                  Checkbox(
-                    value: privacyPolicyChecked,
-                    onChanged: (bool? newValue) {
-                      setState(() {
-                        privacyPolicyChecked = newValue;
-                      });
-                    },
-                  ),
-
-                  SizedBox(
+              SizedBox(height: 24),
+              new Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                /* Checkbox for privacy policy */
+                Checkbox(
+                  value: privacyPolicyChecked,
+                  onChanged: (bool? newValue) {
+                    setState(() {
+                      privacyPolicyChecked = newValue;
+                    });
+                  },
+                ),
+                SizedBox(
                     width: 250,
                     /* Link to privacy policy */
                     child: TextButton(
@@ -99,17 +95,14 @@ class _LoginBoxState extends State<LoginBox> {
                       child: Text(
                         /* Content of text button */
                         AppLocalizations.of(context)!.privacyPolicyConsent,
-                        textAlign: TextAlign.center,
+                        textAlign: TextAlign.left,
                         style: TextStyle(
-                          fontSize: 15,
-                          color: Theme.of(context).colorScheme.tertiary,
-                          decoration: TextDecoration.underline,
+                          fontSize: 12,
+                          color: Colors.black,
                         ),
                       ),
-                    )
-                  ) 
-                ]
-              )
+                    ))
+              ])
             ],
           ),
         ),
@@ -124,20 +117,28 @@ class _LoginBoxState extends State<LoginBox> {
 
     /* Check if privacy policy is accepted */
     if (privacyPolicyChecked == false) {
-      showDialog(context: context, builder: (_) =>
+      showDialog(
+          context: context,
+          builder: (_) =>
 
-      /* Alert box that pops up if privacy policy is not accepted */
-      AlertDialog(
-        title: Text(AppLocalizations.of(context)!.privacyPolicyConsentAlert),
-        actions: <Widget>[
-          CustomButton(
-            onPressed: (){
-              Navigator.of(context).pop();
-            }, 
-            text: "OK"
-          )
-        ],
-      ));
+              /* Alert box that pops up if privacy policy is not accepted */
+              AlertDialog(
+                titleTextStyle: TextStyle(
+                    color: Colors.black,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold),
+                title: Text(AppLocalizations.of(context)!
+                    .privacyPolicyConsentAlertHeader),
+                content: Text(
+                    AppLocalizations.of(context)!.privacyPolicyConsentAlert),
+                actions: <Widget>[
+                  CustomButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                      text: "OK")
+                ],
+              ));
     } else {
       /* Logic for sending a request for an access token */
 
