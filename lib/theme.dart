@@ -8,7 +8,7 @@ class AppTheme {
         brightness: Brightness.light,
         scaffoldBackgroundColor: const Color(0xFFF3E2CC),
         colorScheme: ColorScheme.fromSwatch().copyWith(
-          primary: const Color(0xFFF3E2CC),
+          primary: const Color.fromARGB(255, 0, 0, 0),
           secondary: const Color(0xFF1B3A0A),
           tertiary: const Color(0xFF3A4AB5),
         ),

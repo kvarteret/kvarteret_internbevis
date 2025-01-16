@@ -15,8 +15,8 @@ class CustomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isSecondary = secondary ?? false;
-    final double width = isSecondary ? 280 : 319;
-    final double height = isSecondary ? 50 : 60;
+    final double width = isSecondary ? 350 : 350;
+    final double height = isSecondary ? 50 : 50;
 
     return SizedBox(
       width: width,
@@ -27,13 +27,13 @@ class CustomButton extends StatelessWidget {
           backgroundColor: isSecondary ? Colors.grey[300] : Colors.black,
           foregroundColor: isSecondary ? Colors.black : Colors.white,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(25),
+            borderRadius: BorderRadius.circular(5),
           ),
         ),
         child: Text(
           text,
           style: TextStyle(
-            fontSize: 25,
+            fontSize: 16,
             fontWeight: FontWeight.w500,
             color: isSecondary ? Colors.black : Colors.white,
           ),

@@ -32,7 +32,7 @@ class UserInfo extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              fontSize: isSmallScreen ? 18 : 20,
+              fontSize: isSmallScreen ? 20 : 24,
             ),
           ),
           Text(
@@ -40,7 +40,7 @@ class UserInfo extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.black.withOpacity(0.7),
-              fontSize: isSmallScreen ? 16 : 20,
+              fontSize: isSmallScreen ? 18 : 20,
             ),
           ),
           SizedBox(height: isSmallScreen ? 5 : 10),
@@ -58,7 +58,7 @@ class UserInfo extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontStyle: FontStyle.italic,
-              fontSize: isSmallScreen ? 14 : 16,
+              fontSize: isSmallScreen ? 18 : 20,
             ),
           ),
         ],

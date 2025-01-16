@@ -5,6 +5,7 @@
     "emailHint": "example@mail.com",
     "privacyPolicyConsent": "I accept the terms and privacy policy",
     "privacyPolicyConsentAlert": "You must accept the terms and privacy policy before you can login.",
+    "privacyPolicyConsentAlertHeader": "Oops!",
     "verifyEmail": "Verify email",
     "enterCodeFromEmail": "Enter the code you received by email",
     "codeFromEmail": "Code from email",
