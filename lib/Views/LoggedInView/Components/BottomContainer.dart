@@ -18,9 +18,10 @@ class BottomContainer extends StatefulWidget {
 
 class _BottomContainerState extends State<BottomContainer> {
   int _tapCount = 0;
-  bool _showPenguin = true;
+  bool _showPenguin = false;
 
   void _handleTap() {
+    widget.onSemesterBoxTap();
     setState(() {
       _tapCount++;
       if (_tapCount >= 10) {
@@ -49,7 +50,6 @@ class _BottomContainerState extends State<BottomContainer> {
         children: [
           OrgInfo(widget.user.highestTierGroup, widget.user.highestTierName),
           GestureDetector(
-            onTap: _handleTap,
             child: SemesterBox(
               "Status",
               widget.user.aktiveVerv.isNotEmpty
@@ -57,7 +57,7 @@ class _BottomContainerState extends State<BottomContainer> {
                   : AppLocalizations.of(context)!.invalidProof,
               widget.user.aktiveVerv.isNotEmpty,
               widget.user.highestTier,
-              onTap: widget.onSemesterBoxTap,
+              onTap: _handleTap,
             ),
           ),
           ValidText(AppLocalizations.of(context)!
@@ -70,12 +70,8 @@ class _BottomContainerState extends State<BottomContainer> {
               child: Column(
                 children: [
                   Image.asset(
-                    'assets/images/penguin-eg.png', // Replace with the path to your penguin image
+                    'assets/images/penguin-eg.png',
                     height: 100,
-                  ),
-                  Text(
-                    'Surprise!',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                 ],
               ),

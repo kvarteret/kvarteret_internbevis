@@ -15,8 +15,8 @@ class CustomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isSecondary = secondary ?? false;
-    final double width = isSecondary ? 319 : 319;
-    final double height = isSecondary ? 45 : 45;
+    final double width = isSecondary ? 350 : 350;
+    final double height = isSecondary ? 50 : 50;
 
     return SizedBox(
       width: width,
