@@ -101,8 +101,10 @@ class _LoginBoxState extends State<LoginBox> {
                           color: Colors.black,
                         ),
                       ),
-                    ))
-              ])
+                    ),
+                  ],
+                ),
+              )
             ],
           ),
         ),
