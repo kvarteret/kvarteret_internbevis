@@ -62,7 +62,6 @@ class _LoginBoxState extends State<LoginBox> {
                   ? CircularProgressIndicator()
                   : Column(
                       children: [
-                        /* Login button */
                         CustomButton(
                           onPressed: sendOTP,
                           text: AppLocalizations.of(context)!.login,
@@ -76,35 +75,42 @@ class _LoginBoxState extends State<LoginBox> {
                       ],
                     ),
               SizedBox(height: 24),
-              new Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                /* Checkbox for privacy policy */
-                Checkbox(
-                  value: privacyPolicyChecked,
-                  onChanged: (bool? newValue) {
-                    setState(() {
-                      privacyPolicyChecked = newValue;
-                    });
-                  },
-                ),
-                SizedBox(
-                    width: 250,
-                    /* Link to privacy policy */
-                    child: TextButton(
-                      /* Trigger function */
-                      onPressed: () => Navigator.pushNamed(context, '/privacy'),
-                      child: Text(
-                        /* Content of text button */
-                        AppLocalizations.of(context)!.privacyPolicyConsent,
-                        textAlign: TextAlign.left,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.black,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Checkbox(
+                    value: privacyPolicyChecked,
+                    onChanged: (bool? newValue) {
+                      setState(() {
+                        privacyPolicyChecked = newValue ?? false;
+                      });
+                    },
+                  ),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 16.0),
+                      child: TextButton(
+                        onPressed: () =>
+                            Navigator.pushNamed(context, '/privacy'),
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.zero,
+                          alignment: Alignment.centerLeft,
+                        ),
+                        child: Text(
+                          AppLocalizations.of(context)!.privacyPolicyConsent,
+                          textAlign: TextAlign.left,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.blue,
+                            decoration: TextDecoration.underline,
+                          ),
                         ),
                       ),
                     ),
-                  ],
-                ),
-              )
+                  ),
+                ],
+              ),
             ],
           ),
         ),
@@ -125,13 +131,7 @@ class _LoginBoxState extends State<LoginBox> {
 
               /* Alert box that pops up if privacy policy is not accepted */
               AlertDialog(
-                titleTextStyle: TextStyle(
-                    color: Colors.black,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold),
-                title: Text(AppLocalizations.of(context)!
-                    .privacyPolicyConsentAlertHeader),
-                content: Text(
+                title: Text(
                     AppLocalizations.of(context)!.privacyPolicyConsentAlert),
                 actions: <Widget>[
                   CustomButton(

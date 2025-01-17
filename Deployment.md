@@ -30,17 +30,45 @@ version: 1.0.0+3
 
 
 
-## App store
+## App Store
 
-Logg inn i på apple developer kontoen og velg Apps -> kvarteret internbevis
-Ved IoS app til høyre trykk + og legg inn versjonskoden f.eks 1.0.2
+### 1. Oppdater Versjonsnumre i Xcode
+* **Åpne Xcode:** Naviger til Runner -> Targets -> Runner -> General
+* **Oppdater Versjon:** Sett versjonsnummeret til å matche din utgivelsesversjon (f.eks. 1.0.2)
+* **Oppdater Build-nummer:** Øk build-nummeret
+* **Merk:** Du må kanskje kjøre `pod install` etter disse endringene
 
+### 2. Opprett Arkiv
+* **Velg Enhetsmål:** Sørg for at "Any iOS Device (arm64)" er valgt
+![alt text](assets/image.png)
+* **Opprett Arkiv:** Naviger til Product -> Archive
+* **Bygg Distribusjon:** Velg "Distribute App" og velg "App Store Connect"
 
+### 3. App Store Connect Oppsett
+* **Logg inn:** Gå til [App Store Connect](https://appstoreconnect.apple.com)
+* **Velg App:** Naviger til Apps -> Din App
+* **Opprett Ny Versjon:** Klikk på + knappen ved siden av iOS App og skriv inn versjonsnummeret
 
-## App signing
+### 4. Send inn til review
+* **Last opp Build:** Under build trykk + og velg buildet som er lastet opp (Merk: Det kan ta noen minutter før den vises)
+* **Oppdater Informasjon:**
+  * Fyll ut "What's New" seksjonen med utgivelsesnotater
+  * Gjennomgå og oppdater annen nødvendig metadata
+* **Send inn:** Lagre endringer og send inn til review
 
-Når appen overføres til kvarteret vil vi trenge ny app signing.
-I App store trengs det distribution certificate, som må opprettes på developer brukeren til kvarteret.
+## App Signering
 
-I play store trengs det en releasekey for å signere appen. Dette kan genereres og legges til i build settings.
-Her må det også oppklares med google play at signaturen skal endres når kvarteret tar over appen i sin developer account.
+### iOS Distribusjonssertifikat
+* **Krav:** Et distribusjonssertifikat må opprettes under Kvarterets utviklerkonto
+* **Prosess:**
+  * Generer nytt sertifikat i Apple Developer Portal
+  * Last ned og installer sertifikatet i Keychain Access
+  * Oppdater prosjektets signeringsinnstillinger i Xcode
+
+### Android Utgivelsesnøkkel
+* **Krav:** En ny utgivelsesnøkkel for app-signering ved overføring til Kvarteret
+* **Fremgangsmåte:**
+  * Generer ny keystore-fil for utgivelsessignering
+  * Oppdater signeringskonfigurasjon i `build.gradle`
+  * Koordiner med Google Play Store support for signaturendring under kontooverføring
+* **Merk:** Sørg for sikker backup av keystore-fil og påloggingsinformasjon

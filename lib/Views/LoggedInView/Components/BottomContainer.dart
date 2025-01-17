@@ -39,6 +39,8 @@ class _BottomContainerState extends State<BottomContainer> {
 
   @override
   Widget build(BuildContext context) {
+    bool aktiv = widget.user.aktiveVerv.isNotEmpty;
+
     return Container(
       width: double.infinity,
       height: MediaQuery.of(context).size.height * 0.35,
@@ -60,8 +62,10 @@ class _BottomContainerState extends State<BottomContainer> {
               onTap: _handleTap,
             ),
           ),
-          ValidText(AppLocalizations.of(context)!
-              .validUntil(FormatUtils.formatDate(widget.user.gyldigTil))),
+          ValidText(aktiv
+              ? AppLocalizations.of(context)!
+                  .validUntil(FormatUtils.formatDate(widget.user.gyldigTil))
+              : ""),
           AnimatedOpacity(
             duration: const Duration(seconds: 1),
             opacity: _showPenguin ? 1.0 : 0.0,
