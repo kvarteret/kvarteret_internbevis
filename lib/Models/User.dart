@@ -52,17 +52,20 @@ class User {
   });
 
   int get highestTier {
-    if (aktiveVerv.isEmpty) return 0;
+    if (aktiveVerv.isEmpty && pingvinPoengSum <14) return 0;
+    else if (pingvinPoengSum >=14 ) return 3;
     return _getHighestTierVerv?.rabattTrinn ?? 0;
   }
 
   String get highestTierGroup {
-    if (aktiveVerv.isEmpty) return '';
+    if (aktiveVerv.isEmpty && pingvinPoengSum <14) return '';
+    else if (aktiveVerv.isEmpty && pingvinPoengSum >=14 ) return 'Pingvin Ordenen');
     return _getHighestTierVerv?.gruppe ?? '';
   }
 
   String get highestTierName {
-    if (aktiveVerv.isEmpty) return '';
+    if (aktiveVerv.isEmpty&& pingvinPoengSum <14) return '';
+    else if (aktiveVerv.isEmpty && pingvinPoengSum >=14 ) return 'Pingvin';
     return _getHighestTierVerv?.navn ?? '';
   }
 
