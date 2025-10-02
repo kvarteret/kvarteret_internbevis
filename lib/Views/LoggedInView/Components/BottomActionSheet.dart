@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:intern_bevis_kvarteret/Services/auth_service.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intern_bevis_kvarteret/l10n/app_localizations.dart';
 import 'package:intern_bevis_kvarteret/Views/LanguageSelector.dart';
 
 class BottomActionSheet extends StatelessWidget {

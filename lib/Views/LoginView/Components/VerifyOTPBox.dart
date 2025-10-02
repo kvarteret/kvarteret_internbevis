@@ -3,7 +3,7 @@ import 'package:intern_bevis_kvarteret/Views/LoginView/Components/CustomButton.d
 import 'package:intern_bevis_kvarteret/Views/LoginView/Components/CustomTextField.dart';
 import 'package:intern_bevis_kvarteret/Services/auth_service.dart';
 import 'package:intern_bevis_kvarteret/Services/deep_link_service.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intern_bevis_kvarteret/l10n/app_localizations.dart';
 
 class VerifyOTPBox extends StatefulWidget {
   final String email;
