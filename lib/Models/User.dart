@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class User {
   int id;
   String fornavn;
@@ -34,6 +36,32 @@ class User {
         int mappedTierB = _tierMapping[b.rabattTrinn] ?? 0;
         return mappedTierA > mappedTierB ? a : b;
       });
+    }if (pingvinPoengSum >= 14) {
+      if (aktiveVerv.isEmpty) {
+        final pingvinVerv = InternKortVerv(
+          navn: 'Pingvin',
+          gruppe: 'Pingvin Ordenen',
+          signertKontrakt: true,
+          rabattTrinn: 3,
+        );
+        aktiveVerv.add(pingvinVerv);
+        _highestTierVerv = pingvinVerv;
+      } else {
+        _highestTierVerv ??= aktiveVerv.reduce((a, b) {
+          int mappedTierA = _tierMapping[a.rabattTrinn] ?? 0;
+          int mappedTierB = _tierMapping[b.rabattTrinn] ?? 0;
+          return mappedTierA > mappedTierB ? a : b;
+        });
+
+
+        if ((_highestTierVerv!.rabattTrinn ?? 0) < 3) {
+          _highestTierVerv!.rabattTrinn = 3;
+        }
+
+        if (!_highestTierVerv!.navn.toLowerCase().contains('pingvin')) {
+          _highestTierVerv!.navn += ' (Pingvin)';
+        }
+      }
     }
     return _highestTierVerv;
   }
