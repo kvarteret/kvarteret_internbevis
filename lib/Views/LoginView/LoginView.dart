@@ -7,7 +7,7 @@ import 'package:intern_bevis_kvarteret/Services/auth_service.dart';
 import 'package:intern_bevis_kvarteret/Utils/responsive_helper.dart';
 import 'package:provider/provider.dart';
 import '../../Providers/UserProvider.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intern_bevis_kvarteret/l10n/app_localizations.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});

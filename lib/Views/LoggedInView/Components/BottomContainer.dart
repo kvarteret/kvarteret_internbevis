@@ -4,7 +4,7 @@ import 'package:intern_bevis_kvarteret/Models/User.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/Components/OrgInfo.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/Components/SemesterBox.dart';
 import 'package:intern_bevis_kvarteret/Views/LoggedInView/Components/ValidText.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intern_bevis_kvarteret/l10n/app_localizations.dart';
 
 class BottomContainer extends StatefulWidget {
   final User user;

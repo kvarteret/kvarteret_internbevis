@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intern_bevis_kvarteret/DateUtils.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intern_bevis_kvarteret/l10n/app_localizations.dart';
 
 class UserInfo extends StatelessWidget {
   final String fornavn;

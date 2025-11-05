@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intern_bevis_kvarteret/Providers/UserProvider.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intern_bevis_kvarteret/l10n/app_localizations.dart';
 
 class NotRegisteredView extends StatelessWidget {
   const NotRegisteredView({Key? key}) : super(key: key);

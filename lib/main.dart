@@ -11,7 +11,7 @@ import 'package:provider/provider.dart';
 import 'Providers/UserProvider.dart';
 import 'Services/deep_link_service.dart';
 import 'Utils/error_boundry.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intern_bevis_kvarteret/l10n/app_localizations.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

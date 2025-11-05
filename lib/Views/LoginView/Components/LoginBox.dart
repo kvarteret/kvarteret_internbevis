@@ -5,7 +5,7 @@ import 'package:intern_bevis_kvarteret/Views/LoginView/Components/CustomButton.d
 import 'package:intern_bevis_kvarteret/Views/LoginView/Components/CustomTextField.dart';
 import 'package:provider/provider.dart';
 import 'package:intern_bevis_kvarteret/Models/DemoUser.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intern_bevis_kvarteret/l10n/app_localizations.dart';
 
 class LoginBox extends StatefulWidget {
   final Function(bool, String) onOTPSent;
