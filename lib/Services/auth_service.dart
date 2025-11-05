@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:http/http.dart' as http;
 import 'package:intern_bevis_kvarteret/Models/User.dart';
 import 'dart:convert';
@@ -40,6 +42,7 @@ class AuthService {
       );
 
       if (response.statusCode == 200) {
+        log(response.body);
         return User.fromJson(jsonDecode(response.body));
       } else if (response.statusCode == 401) {
         throw Exception('Invalid or expired access token');
