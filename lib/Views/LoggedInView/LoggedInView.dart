@@ -18,6 +18,7 @@ class LoggedInView extends StatefulWidget {
 
 class _LoggedInViewState extends State<LoggedInView> {
   bool _animate = false;
+  int _selectedIndex = 0;
 
   void _triggerAnimation() {
     setState(() {
@@ -30,6 +31,70 @@ class _LoggedInViewState extends State<LoggedInView> {
         });
       }
     });
+  }
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  Widget _getSelectedScreen(UserProvider userProvider, bool isSmallScreen) {
+    switch (_selectedIndex) {
+      case 0:
+        return Column(
+          children: [
+            const SizedBox(
+              height: 56,
+              child: Header(),
+            ),
+            Expanded(
+              flex: isSmallScreen ? 30 : 35,
+              child: Container(
+                child: UserImage(
+                  userProvider.user!.bildeUrl ?? '',
+                  animate: _animate,
+                ),
+              ),
+            ),
+            Expanded(
+              flex: isSmallScreen ? 25 : 25,
+              child: Container(
+                child: UserInfo(
+                  userProvider.user!.fornavn,
+                  userProvider.user!.etternavn,
+                  userProvider.user!.fodselsdato,
+                  userProvider.user!.pingvinPoengSum,
+                  userProvider.user!.dagensOrd,
+                ),
+              ),
+            ),
+            Expanded(
+              flex: isSmallScreen ? 45 : 40,
+              child: BottomContainer(
+                userProvider.user!,
+                onSemesterBoxTap: _triggerAnimation,
+              ),
+            ),
+          ],
+        );
+      case 1:
+        return Center(
+          child: Text(
+            'Events Screen',
+            style: TextStyle(fontSize: 24),
+          ),
+        );
+      case 2:
+        return Center(
+          child: Text(
+            'Announcements Screen',
+            style: TextStyle(fontSize: 24),
+          ),
+        );
+      default:
+        return Container();
+    }
   }
 
   @override
@@ -46,44 +111,27 @@ class _LoggedInViewState extends State<LoggedInView> {
               ? const Center(child: CircularProgressIndicator())
               : userProvider.user != null
                   ? SafeArea(
-                      child: Column(
-                        children: [
-                          const SizedBox(
-                            height: 56,
-                            child: Header(),
-                          ),
-                          Expanded(
-                            flex: isSmallScreen ? 30 : 35,
-                            child: Container(
-                              child: UserImage(
-                                userProvider.user!.bildeUrl ?? '',
-                                animate: _animate,
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            flex: isSmallScreen ? 25 : 25,
-                            child: Container(
-                              child: UserInfo(
-                                userProvider.user!.fornavn,
-                                userProvider.user!.etternavn,
-                                userProvider.user!.fodselsdato,
-                                userProvider.user!.pingvinPoengSum,
-                                userProvider.user!.dagensOrd,
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            flex: isSmallScreen ? 45 : 40,
-                            child: BottomContainer(
-                              userProvider.user!,
-                              onSemesterBoxTap: _triggerAnimation,
-                            ),
-                          ),
-                        ],
-                      ),
+                      child: _getSelectedScreen(userProvider, isSmallScreen),
                     )
                   : const NotRegisteredView(),
+        ),
+        bottomNavigationBar: BottomNavigationBar(
+          currentIndex: _selectedIndex,
+          onTap: _onItemTapped,
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home),
+              label: 'Home',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.event),
+              label: 'Events',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.announcement),
+              label: 'Announcements',
+            ),
+          ],
         ),
       ),
     );
