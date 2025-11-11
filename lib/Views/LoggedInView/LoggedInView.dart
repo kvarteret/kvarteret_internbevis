@@ -49,31 +49,29 @@ class _LoggedInViewState extends State<LoggedInView> {
               child: Header(),
             ),
             Expanded(
-              flex: isSmallScreen ? 30 : 35,
-              child: Container(
-                child: UserImage(
-                  userProvider.user!.bildeUrl ?? '',
-                  animate: _animate,
-                ),
+              flex: isSmallScreen ? 3 : 4,
+              child: UserImage(
+                userProvider.user!.bildeUrl ?? '',
+                animate: _animate,
               ),
             ),
             Expanded(
-              flex: isSmallScreen ? 25 : 25,
-              child: Container(
-                child: UserInfo(
-                  userProvider.user!.fornavn,
-                  userProvider.user!.etternavn,
-                  userProvider.user!.fodselsdato,
-                  userProvider.user!.pingvinPoengSum,
-                  userProvider.user!.dagensOrd,
-                ),
+              flex: 2,
+              child: UserInfo(
+                userProvider.user!.fornavn,
+                userProvider.user!.etternavn,
+                userProvider.user!.fodselsdato,
+                userProvider.user!.pingvinPoengSum,
+                userProvider.user!.dagensOrd,
               ),
             ),
             Expanded(
-              flex: isSmallScreen ? 45 : 40,
-              child: BottomContainer(
-                userProvider.user!,
-                onSemesterBoxTap: _triggerAnimation,
+              flex: isSmallScreen ? 4 : 3,
+              child: SingleChildScrollView(
+                child: BottomContainer(
+                  userProvider.user!,
+                  onSemesterBoxTap: _triggerAnimation,
+                ),
               ),
             ),
           ],
@@ -102,34 +100,49 @@ class _LoggedInViewState extends State<LoggedInView> {
     final userProvider = Provider.of<UserProvider>(context);
     final screenHeight = MediaQuery.of(context).size.height;
     final isSmallScreen = screenHeight < 600;
+    final bottomPadding = MediaQuery.of(context).padding.bottom;
+    final appBarHeight = 56.0;
+    final bottomNavBarHeight = kBottomNavigationBarHeight + bottomPadding;
 
     return ErrorBoundary(
       child: Scaffold(
-        body: Container(
-          color: AppTheme.theme.scaffoldBackgroundColor,
-          child: userProvider.isLoading
-              ? const Center(child: CircularProgressIndicator())
-              : userProvider.user != null
-                  ? SafeArea(
-                      child: _getSelectedScreen(userProvider, isSmallScreen),
-                    )
-                  : const NotRegisteredView(),
-        ),
-        bottomNavigationBar: BottomNavigationBar(
-          currentIndex: _selectedIndex,
-          onTap: _onItemTapped,
-          items: const [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: 'Home',
+        body: Stack(
+          children: [
+            // Content Area
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: bottomNavBarHeight,
+              child: userProvider.isLoading
+                  ? const Center(child: CircularProgressIndicator())
+                  : userProvider.user != null
+                      ? _getSelectedScreen(userProvider, isSmallScreen)
+                      : const NotRegisteredView(),
             ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.event),
-              label: 'Events',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.announcement),
-              label: 'Announcements',
+            // Bottom Navigation Bar
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: BottomNavigationBar(
+                currentIndex: _selectedIndex,
+                onTap: _onItemTapped,
+                items: const [
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.home),
+                    label: 'Home',
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.event),
+                    label: 'Events',
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.announcement),
+                    label: 'Announcements',
+                  ),
+                ],
+              ),
             ),
           ],
         ),
