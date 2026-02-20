@@ -1,0 +1,18 @@
+services:
+  internbevis:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: kvarteret-internbevis
+    restart: unless-stopped
+    profiles: ["kvarteret-internbevis"]
+    ports:
+      - "8083:80"
+    develop:
+      watch:
+        - action: rebuild
+          path: .
+          ignore:
+            - .dart_tool/
+            - build/
+            - .git/
